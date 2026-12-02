@@ -38,7 +38,7 @@ Run extraction with two synchronized gzip FASTQs. Replace the example input path
 bash preprocessing/extract_hla_reads.sh sample sample_R1.fastq.gz sample_R2.fastq.gz
 ```
 
-This writes `sample_R1.hla.fastq.gz` and `sample_R2.hla.fastq.gz` under `results/hla_reads/`, along with compressed SAM and extraction logs. Optional positional arguments after R2 set the extraction FASTA, output directory, and BWA thread count, in that order. The default thread count is 8.
+This writes `sample_R1.hla.fastq.gz` and `sample_R2.hla.fastq.gz` under `results/hla_reads/`, along with compressed SAM and extraction logs. Optional positional arguments after R2 set the extraction FASTA, output directory, and BWA thread count, in that order. The default thread count is 8. The processed reads used in the paper are available on [https://zenodo.org/records/24706201](https://zenodo.org/records/24706201).
 
 ## 2. Infer HLA genotypes
 
