@@ -1,10 +1,8 @@
-# What the release checks cover
-
-Run `python tests/check_release.py --out results/check` in the repository root after installation. The command runs the installed tools from a separate working directory and uses a clean reference cache. The test inputs are small and require no donor FASTQ download.
+# Validation and expected results
 
 ## Inference and preprocessing
 
-The checksums in [paper.sha256](../tests/paper.sha256) identify the original five caller files, the three original reference-building and preprocessing scripts, the frequency table, G-group mapping and upstream license. The test also checks the uncompressed nucleotide FASTA. The Python entry points supply the reference directory before importing the original caller modules. The additional sample workflow uses the existing raw-read pairing checks. No new pairing check was added to the original caller.
+After installation, run the [bulk and 10x examples](../README.md#run-a-new-sample) from the repository root. They use synthetic FASTQ files and the [bundled references](../references/README.md). The [workflow guide](../docs/workflows.md) includes the commands for downsampling, scoring and plotting.
 
 | Check | Expected result with the bundled examples |
 |---|---|
@@ -17,6 +15,8 @@ The checksums in [paper.sha256](../tests/paper.sha256) identify the original fiv
 The demo values check software operation. They are independent of the reported cohort metrics. An additional local regression compared the installed programs to earlier independent CLI runs on 25 processed inputs across the six benchmark cohorts. All 75 locus calls matched. The real FASTQs are external to this repository. This comparison tests the packaging against prior local runs and does not establish exact agreement with every historical cluster run.
 
 ## Supplementary evidence
+
+Run `python supplement/verify.py` to check the file hashes, then run `python supplement/reproduce.py --out results/paper` to regenerate the analyses in a new or empty directory.
 
 - The table modules recompute 127 displayed rows in 13 panels and compare them against the TeX source after normalizing presentation.
 - The figure modules regenerate S1–S4 from their inputs. Checks include 24 exon summaries, 100 protocol summaries, 196 cohort summaries, 24,998 threshold rows and 57 endpoints. S3 also produces a separate all-depths plot.

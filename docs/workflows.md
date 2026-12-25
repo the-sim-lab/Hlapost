@@ -23,7 +23,9 @@ HLAPOST_IMPUTE_PARTIAL=1 HLAPOST_GLEVEL=1 python -m hlapost_beta \
   --r1 results/tenx/hla_cdna.fq.gz --single --out results/cdna.json
 ```
 
-Use synchronized plain or gzip FASTQs. The legacy paired commands use positional pairing with Python `zip`. They do not check read names or reject extra records on one mate. This release preserves their behavior, rare-candidate ranking and sampling settings. For loci with more than 3,000 distinct sequences or pairs, the default rare screen samples up to 3,000 distinct observations with count weights and seed 0. The expanded candidate set is then scored using all assigned evidence. Tied rare candidates near the inclusion threshold can change across execution environments. The dependency pins describe the tested environment for this package.
+The paired callers match R1 and R2 records by position. Before running them, confirm that the FASTQ files have equal record counts and matching read IDs in the same order. Both plain and gzip-compressed FASTQ files are supported.
+
+For loci with more than 3,000 distinct sequences or pairs, the default rare screen samples up to 3,000 distinct observations with count weights and seed 0. The expanded candidate set is then scored using all assigned evidence. Tied rare candidates near the inclusion threshold can change across execution environments. The dependency pins describe the tested environment for this package.
 
 ## Raw FASTQ and expression
 

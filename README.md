@@ -24,17 +24,11 @@ source .venv/bin/activate
 python -m pip install ".[paper]"
 ```
 
-Run commands from the project root. The wheel includes the caller, sample workflows, and reference data. Keep the checkout for the study inputs, test scripts and analysis code. The first call verifies and unpacks the bundled FASTA into the user cache. No reference download is needed.
+Run commands from the project root. The wheel includes the caller, sample workflows, and reference data. Keep the checkout for the study inputs and analysis code. The first call verifies and unpacks the bundled FASTA into the user cache. No reference download is needed.
 
-## Check the installation and reproduce the study supplement
+## Reproduce the study supplement
 
-```bash
-python tests/check_release.py --out results/check
-```
-
-Choose a new output folder. This checks the paper code and file hashes, runs synthetic bulk and 10x samples through BWA and HLApost, tests both subsampling workflows, scores example predictions, generates a PDF, and runs the supplementary analyses. Add `--demo-only` to skip the paper analyses.
-
-To regenerate only the supplementary results from the bundled records, run the following two commands.
+Verify the bundled files, then regenerate the supplementary tables, figures and notes in a new or empty directory. To run only the tables and notes, add `--no-plots` to the second command.
 
 ```bash
 python supplement/verify.py
@@ -54,7 +48,7 @@ The portable analysis starts with archived locus scores, run records, coverage c
 
 ## Run a new sample
 
-For paired bulk RNA-seq, supply mates from one sample. For 10x data, select one library and one donor or cell population. R1 contains the barcode and UMI, and R2 contains cDNA.
+Supply R1 and R2 FASTQ files from the same sample, with equal record counts and matching read IDs in the same order. For 10x data, select one donor or cell population from a single library. R1 contains the barcode and UMI, and R2 contains cDNA.
 
 ```bash
 hlapost-sample bulk --r1 examples/bulk_R1.fq.gz --r2 examples/bulk_R2.fq.gz \
@@ -66,7 +60,7 @@ hlapost-sample 10x --r1 examples/10x_R1.fq.gz --r2 examples/10x_R2.fq.gz \
 
 Start with `locus_results.tsv`, `coverage.tsv` and `extraction.json`. The examples use synthetic reads to exercise the software. The fixed pair in the first example illustrates conditional expression analysis. For independent genotyping, omit `--genotype`. Use independently established cell-to-donor assignments for multiplexed data.
 
-For previously extracted HLA reads, the original two inference programs are available as installed commands.
+For previously extracted HLA reads, run `hlapost` for genotyping and `hlapost-beta` for allelic RNA fractions.
 
 ```bash
 hlapost --r1 results/bulk/hla_R1.fq.gz --r2 results/bulk/hla_R2.fq.gz \
@@ -75,4 +69,4 @@ hlapost-beta --r1 results/bulk/hla_R1.fq.gz --r2 results/bulk/hla_R2.fq.gz \
   --genotype 'A*02:01,A*01:01' --out results/bulk_fraction.json
 ```
 
-**Paper version.** The five root inference modules retain their original contents. The original paired-input commands read mates by position and stop at the shorter file. Supply synchronized R1/R2 files with matching IDs, order and counts. The separate raw-read workflow already checks counts and IDs. See [version notes and original commands](docs/workflows.md#paper-code) and the [paper checksums](tests/paper.sha256).
+See the [workflow guide](docs/workflows.md) for output definitions, subsampling and benchmarking, and [validation results](supplement/VALIDATION.md) for the expected example outputs.
