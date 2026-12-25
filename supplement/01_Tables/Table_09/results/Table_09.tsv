@@ -1,0 +1,7 @@
+protocol	input	matched_runs	donors	median_ratio_IQR
+Bulk	Full depth	463	463	3.95 [3.20, 4.78]
+Bulk	100 read pairs	926	463	9.34 [8.49, 10.23]
+10x 3′	All cells	335	335	2.35 [1.98, 2.59]
+10x 3′	10 cells	650	331	2.85 [2.66, 3.10]
+10x 5′	All cells	19	19	11.54 [7.15, 14.52]
+10x 5′	10 cells	36	18	3.78 [3.52, 3.85]

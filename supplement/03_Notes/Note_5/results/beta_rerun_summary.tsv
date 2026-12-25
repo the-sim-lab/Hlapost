@@ -1,0 +1,6 @@
+depth	target_fraction	mixtures	base_correct	base_hom	base_no_call	wider_correct	wider_hom	wider_no_call	changed
+200	0.02	30	0	30	0	0	30	0	0
+200	0.05	30	6	22	0	12	16	0	6
+200	0.1	30	24	3	0	25	3	0	1
+200	0.2	30	28	0	0	28	0	0	0
+200	0.5	30	30	0	0	30	0	0	0

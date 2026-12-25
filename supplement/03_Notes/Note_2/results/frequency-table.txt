@@ -1,0 +1,2 @@
+arcasHLA hla_freq.tsv
+SHA-256 fc48af59596b3436dc136f2dbf9d6b0bf2ce8f676eedcc52764d224383ea0e05

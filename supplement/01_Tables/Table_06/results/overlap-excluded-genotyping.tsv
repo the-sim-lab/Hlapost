@@ -1,0 +1,19 @@
+sample_scope	depth	n_individuals	HLApost_pct	OptiType_pct	arcasHLA_pct
+all 3-prime	all	335	97.5622	95.1741	70.0498
+all 3-prime	c200	97	94.8454	87.6289	74.3127
+all 3-prime	c100	202	94.4307	88.8614	72.2360
+all 3-prime	c50	302	93.6534	86.0375	21.1645
+all 3-prime	c20	331	88.0161	74.3454	0.0000
+all 3-prime	c10	335	77.3632	60.7711	0.0000
+excluding prior bulk/SC development and test-C	all	321	97.4559	95.0156	69.2108
+excluding prior bulk/SC development and test-C	c200	92	94.5652	87.1377	73.5507
+excluding prior bulk/SC development and test-C	c100	189	94.0476	88.2716	71.3404
+excluding prior bulk/SC development and test-C	c50	288	93.4317	85.6481	21.0648
+excluding prior bulk/SC development and test-C	c20	317	87.6972	74.1062	0.0000
+excluding prior bulk/SC development and test-C	c10	321	77.2066	60.4621	0.0000
+excluding any overlap with prior cohorts	all	248	97.1102	94.4220	67.7419
+excluding any overlap with prior cohorts	c200	71	93.4272	83.9202	69.1315
+excluding any overlap with prior cohorts	c100	144	92.3611	85.8218	68.9236
+excluding any overlap with prior cohorts	c50	218	92.0872	83.3333	20.4893
+excluding any overlap with prior cohorts	c20	245	86.3946	72.6531	0.0000
+excluding any overlap with prior cohorts	c10	248	75.6384	59.6774	0.0000

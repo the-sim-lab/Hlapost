@@ -1,0 +1,22 @@
+cohort_a	cohort_b	shared_n
+GSE205796	GSE324622	0
+GSE205796	Bulk development	5
+GSE205796	Bulk test-C	0
+GSE205796	GEUVADIS	9
+GSE205796	MAGE	9
+GSE205796	SC development	0
+GSE324622	Bulk development	6
+GSE324622	Bulk test-C	3
+GSE324622	GEUVADIS	35
+GSE324622	MAGE	20
+GSE324622	SC development	0
+Bulk development	Bulk test-C	0
+Bulk development	GEUVADIS	0
+Bulk development	MAGE	0
+Bulk development	SC development	1
+Bulk test-C	GEUVADIS	0
+Bulk test-C	MAGE	0
+Bulk test-C	SC development	0
+GEUVADIS	MAGE	0
+GEUVADIS	SC development	1
+MAGE	SC development	0

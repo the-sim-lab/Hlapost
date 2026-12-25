@@ -1,0 +1,12 @@
+cohort	use	accession_or_doi	n_in_analysis	source_url	paper_doi_url
+GEUVADIS	Bulk benchmark	ERP001942	267	https://www.ebi.ac.uk/ena/browser/view/ERP001942	https://doi.org/10.1038/nature12531
+MAGE	Bulk benchmark	PRJNA851328	196	https://www.ncbi.nlm.nih.gov/bioproject/PRJNA851328	https://doi.org/10.1038/s41586-024-07708-2
+GSE120221	10x 3-prime benchmark	GSE120221	19	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE120221	https://doi.org/10.1172/jci.insight.124928
+GSE205796	10x 3-prime benchmark	GSE205796	48	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE205796	https://doi.org/10.1016/j.xgen.2022.100207
+Trinity	10x 3-prime benchmark	GSE324622	268	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324622	https://doi.org/10.1093/hmg/ddag019
+Minervina	10x 5-prime benchmark	PRJNA744851	19	https://www.ncbi.nlm.nih.gov/bioproject/PRJNA744851	https://doi.org/10.1038/s41590-022-01184-4
+CCLE	Cell-line DNA–RNA validation	PRJNA523380	93	https://www.ncbi.nlm.nih.gov/bioproject/PRJNA523380	https://doi.org/10.1038/s41586-019-1186-3
+DepMap 24Q4	DNA copy-number reference	10.25452/figshare.plus.27993248.v1		https://doi.org/10.25452/figshare.plus.27993248.v1	
+Merkel cell carcinoma	Single-cell case study	GSE118056	1	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE118056	https://doi.org/10.1038/s41467-018-06300-3
+GSE126321	Method development only	GSE126321		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126321	
+GSE111912	Method development only	GSE111912		https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111912	

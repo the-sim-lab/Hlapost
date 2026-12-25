@@ -1,0 +1,741 @@
+% !TeX program = pdflatex
+\RequirePackage{fix-cm}
+\documentclass[12pt,letterpaper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{tgtermes}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{array,graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{algpseudocode}
+\usepackage[round,authoryear]{natbib}
+\setcitestyle{aysep={},yysep={,},citesep={,}}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\scitep}[1]{\textbf{\citep{#1}}}
+\newcommand{\scitet}[1]{\textbf{\citet{#1}}}
+
+\ifPDFTeX\else
+\setmainfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf
+]
+\fi
+\setlength{\textwidth}{7.5in}
+\setlength{\textheight}{10in}
+\setlength{\oddsidemargin}{-.5in}
+\setlength{\evensidemargin}{-.5in}
+\setlength{\topmargin}{-.5in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\footskip}{.25in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+
+\makeatletter
+\def\ps@supplement{%
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{supplement}
+
+\newcommand{\supentry}[2]{%
+  {\fontsize{11.5}{14.5}\selectfont\bfseries\itshape
+   \hyperref[#1]{#2}\nobreak\dotfill\nobreak\pageref{#1}\par}\vspace{5pt}}
+\newcommand{\supheading}[2]{%
+  \par\addvspace{9pt}\phantomsection\label{#1}{\bfseries #2}\par\nobreak}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{\dimexpr#1\linewidth-2\tabcolsep\relax}}
+\newcommand{\suptoprule}{\noalign{\hrule height .7pt\vskip2pt}}
+\newcommand{\supmidrule}{\noalign{\vskip2pt\hrule height .4pt\vskip2pt}}
+\newcommand{\supbottomrule}{\noalign{\vskip2pt\hrule height .7pt}}
+
+
+\newsavebox{\supalgbuffer}
+\newenvironment{supalgorithmbox}{%
+  \par\begingroup\setlength{\fboxsep}{8pt}%
+  \noindent\begin{lrbox}{\supalgbuffer}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+  \fontsize{10}{12.5}\selectfont
+}{%
+  \end{minipage}\end{lrbox}%
+  \fbox{\usebox{\supalgbuffer}}\par\endgroup
+}
+
+\begin{document}
+
+
+\begin{center}
+
+{\fontsize{15}{18}\selectfont\bfseries SUPPLEMENTARY INFORMATION\par}
+
+\vspace{26pt}
+
+{\fontsize{14}{17}\selectfont
+
+\textbf{HLApost: Robust HLA Genotyping from Limited RNA-seq Evidence}\par}
+
+\end{center}
+
+\begin{center}\begin{minipage}{.77\linewidth}\fontsize{14}{17}\selectfont
+
+Supplementary Tables\hfill ---------------- \pageref{table:1}--\pageref{table:11}\par\vspace{5pt}
+
+Supplementary Notes\hfill ---------------- \pageref{note:1}--\pageref{notes-end}\par\vspace{5pt}
+
+Supplementary Algorithms\hfill ---------------- \pageref{alg:S1}--\pageref{alg:S2}\par\vspace{5pt}
+Supplementary Figures\hfill ---------------- \pageref{fig:S1}--\pageref{fig:S4}\par\vspace{5pt}
+Supplementary References\hfill ---------------- \pageref{refs:start}\par
+
+\end{minipage}\end{center}
+
+\clearpage
+
+{\fontsize{14}{17}\selectfont\bfseries Table of Contents\par}\vspace{4pt}
+
+\supentry{table:1}{Supplementary Table 1. Bulk RNA-seq typing accuracy and donors scored by each HLA caller}
+
+\supentry{table:2}{Supplementary Table 2. Accuracy of MAGE genotype calls with posterior probability of at least 0.99}
+
+\supentry{table:3}{Supplementary Table 3. Predicted and observed genotype accuracy in MAGE}
+
+\supentry{table:4}{{\fontsize{10.9}{14.5}\selectfont Supplementary Table 4. HLA genotyping with frequency-based and uniform priors in bulk and single-cell RNA-seq}}
+
+\supentry{table:5}{Supplementary Table 5. Donors shared across single-cell, bulk and development cohorts}
+
+\supentry{table:6}{{\fontsize{10.9}{14.5}\selectfont Supplementary Table 6. Single-cell genotyping accuracy in fixed donor sets and after excluding shared donors}}
+
+\supentry{table:7}{Supplementary Table 7. Completed genotyping runs by sequencing protocol and input size}
+
+\supentry{table:8}{Supplementary Table 8. Completed genotyping runs by cohort}
+
+\supentry{table:9}{Supplementary Table 9. OptiType-to-HLApost runtime ratios on matched samples}
+
+\supentry{table:10}{Supplementary Table 10. Allelic RNA fraction error and depletion calls in mixtures with known genotypes}
+
+\supentry{table:11}{Supplementary Table 11. Genotype recovery and interval coverage for allelic RNA fractions}
+
+\supentry{note:1}{Supplementary Note 1. Benchmark scoring and bulk results}
+
+\supentry{note:2}{Supplementary Note 2. Genotype posterior calibration and the population prior}
+
+\supentry{note:3}{Supplementary Note 3. Single-cell eligibility and donor overlap}
+
+\supentry{note:4}{Supplementary Note 4. Timing scope and run completion}
+
+\supentry{note:5}{Supplementary Note 5. Validation of allelic RNA fractions}
+
+\supentry{note:6}{Supplementary Note 6. Merkel cell carcinoma case study}
+
+\supentry{note:7}{Supplementary Note 7. HLA genotypes of the two 10x libraries in GSE111912}
+
+\supentry{alg:S1}{Supplementary Algorithm S1. Probabilistic HLA genotype inference}
+
+\supentry{alg:S2}{Supplementary Algorithm S2. Posterior estimation of the allelic RNA fraction}
+
+\supentry{fig:S1}{Supplementary Figure S1. Coverage of HLA class I coding exons by cohort}
+\supentry{fig:S2}{Supplementary Figure S2. Call rate and accuracy at the default caller settings}
+\supentry{fig:S3}{Supplementary Figure S3. Accuracy as a function of the fraction of retained genotype calls}
+\supentry{fig:S4}{Supplementary Figure S4. Call rate and conditional accuracy across bulk input sizes}
+\supentry{refs:start}{Supplementary References}
+
+\clearpage
+
+\supheading{table:1}{Supplementary Table 1. Bulk RNA-seq typing accuracy and donors scored by each HLA caller.}
+
+Entries give G-group allele accuracy (\%) with the number of scored donors in parentheses. A dash (---) indicates that no donor had an evaluable result for that method and input size. A value of 0.00 indicates that donors were scored and no alleles matched. Bold marks the highest accuracy among callers that scored every donor in the cohort at that depth. For partially scored cohorts, accuracy describes only the available donors. The analysis included 267 donors from GEUVADIS \scitep{Lappalainen2013} and 196 from MAGE \scitep{Taylor2024}. The accompanying file \texttt{caller-commands.txt} lists the ten additional workflows and their software versions or commits. HLA-HD required a separate license and was omitted.\par
+
+\par\vspace{4pt}
+{\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{5pt}\setlength{\extrarowheight}{3pt}
+\noindent\begin{tabular}{P{0.145}P{0.208}P{0.162}P{0.162}P{0.162}P{0.161}}
+\suptoprule
+\textbf{Cohort} & \textbf{Tool} & \textbf{Full depth} & \textbf{1,000 pairs} & \textbf{500 pairs} & \textbf{100 pairs} \\
+\supmidrule
+GEUVADIS & HLApost & 99.44 (267) & \textbf{99.19 (267)} & \textbf{98.53 (267)} & \textbf{90.92 (267)} \\
+GEUVADIS & OptiType & \textbf{99.50 (267)} & 97.35 (267) & 94.91 (267) & 72.38 (267) \\
+GEUVADIS & arcasHLA & 98.13 (267) & 91.70 (267) & 61.99 (267) & 0.00 (267) \\
+GEUVADIS & T1K & 100.00 (2) & 84.72 (24) & 73.91 (23) & 44.93 (23) \\
+GEUVADIS & seq2HLA & 96.44 (267) & 87.39 (267) & 82.18 (267) & 50.47 (267) \\
+GEUVADIS & HISAT-genotype & 91.67 (2) & 72.22 (6) & 60.42 (4) & 44.44 (6) \\
+GEUVADIS & HLA-VBSeq & 88.16 (38) & 24.36 (52) & 3.67 (50) & 0.00 (52) \\
+GEUVADIS & bwakit & 61.32 (187) & 69.65 (201) & 38.42 (200) & 0.17 (201) \\
+GEUVADIS & HLApers & 66.67 (2) & 37.50 (12) & 34.85 (11) & 27.56 (13) \\
+GEUVADIS & HLAminer & 32.65 (267) & 0.66 (267) & 0.09 (267) & 0.00 (267) \\
+GEUVADIS & HLAforest & 80.30 (187) & 70.39 (197) & 65.64 (195) & 47.72 (197) \\
+GEUVADIS & RNA2HLA & 96.50 (267) & 90.14 (267) & 86.77 (267) & 61.55 (267) \\
+GEUVADIS & HLAProfiler & 100.00 (4) & 86.11 (6) & 54.17 (2) & 0.00 (7) \\
+MAGE & HLApost & 98.98 (196) & \textbf{98.98 (196)} & \textbf{98.77 (196)} & \textbf{93.88 (196)} \\
+MAGE & OptiType & 98.98 (196) & 97.15 (196) & 93.75 (196) & 70.32 (196) \\
+MAGE & arcasHLA & \textbf{99.06 (196)} & 98.60 (196) & 70.07 (196) & 0.00 (196) \\
+MAGE & T1K & 100.00 (2) & 100.00 (2) & --- & 66.67 (2) \\
+MAGE & seq2HLA & 94.90 (196) & 83.50 (196) & 74.53 (196) & 36.69 (196) \\
+MAGE & HISAT-genotype & 100.00 (2) & 75.00 (2) & --- & 33.33 (2) \\
+MAGE & HLA-VBSeq & 89.74 (26) & 68.24 (37) & 13.43 (36) & 0.00 (37) \\
+MAGE & bwakit & 0.28 (118) & 92.99 (132) & 89.76 (131) & 14.06 (131) \\
+MAGE & HLApers & 100.00 (1) & 81.06 (11) & 68.94 (11) & 41.67 (12) \\
+MAGE & HLAminer & 53.57 (196) & 43.15 (196) & 25.47 (196) & 2.81 (196) \\
+MAGE & HLAforest & 85.98 (195) & 76.36 (196) & 71.26 (196) & 37.16 (196) \\
+MAGE & RNA2HLA & 94.90 (196) & 85.71 (196) & 79.00 (196) & 44.22 (196) \\
+MAGE & HLAProfiler & --- & 100.00 (2) & --- & 0.00 (2) \\
+\supbottomrule
+\end{tabular}\par}
+\vspace{2pt}
+
+\clearpage
+
+\supheading{table:2}{Supplementary Table 2. Accuracy of MAGE genotype calls with posterior probability of at least 0.99.}
+
+HLApost typed HLA-A, HLA-B and HLA-C in 196 donors, giving 588 locus calls at full depth and 1,176 at each lower depth (two subsamples per donor). Accuracy is the percentage of calls with posterior probability of at least 0.99 for which both alleles matched the reference at G-group resolution.\par
+
+\par\vspace{4pt}
+{\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{5pt}\setlength{\extrarowheight}{3pt}
+\noindent\begin{tabular}{P{0.1911765}P{0.2205882}P{0.2941176}P{0.2941176}}
+\suptoprule
+\textbf{HLA read pairs} & \textbf{Calls retained / total} & \textbf{Incorrect retained calls} & \textbf{Accuracy of retained calls} \\
+\supmidrule
+Full & 588/588 & 11 & 98.13\% \\
+20,000 & 1,173/1,176 & 21 & 98.21\% \\
+5,000 & 1,173/1,176 & 20 & 98.29\% \\
+2,000 & 1,167/1,176 & 19 & 98.37\% \\
+1,000 & 1,164/1,176 & 18 & 98.45\% \\
+500 & 1,149/1,176 & 22 & 98.09\% \\
+200 & 1,021/1,176 & 18 & 98.24\% \\
+100 & 715/1,176 & 11 & 98.46\% \\
+\supbottomrule
+\end{tabular}\par}
+\vspace{2pt}
+
+\supheading{table:3}{Supplementary Table 3. Predicted and observed genotype accuracy in MAGE.}
+
+We grouped genotype calls at each read depth by posterior probability. Mean posterior gives the predicted probability of a correct genotype. Observed accuracy is the fraction of calls matching both reference alleles at G-group resolution. Each bin includes its lower endpoint, and the last bin includes 1.\par
+
+\par\vspace{4pt}
+{\fontsize{9}{10.3}\selectfont\setlength{\tabcolsep}{4pt}\setlength{\extrarowheight}{0.6pt}
+\noindent\begin{tabular}{P{0.13}P{0.22}P{0.098}P{0.105}P{0.105}P{0.11}P{0.122}P{0.11}}
+\suptoprule
+\textbf{HLA read pairs} & \textbf{Measure} & \textbf{0--0.5} & \textbf{0.5--0.7} & \textbf{0.7--0.9} & \textbf{0.9--0.95} & \textbf{0.95--0.99} & \textbf{0.99--1} \\
+\supmidrule
+Full & Calls & 0 & 0 & 0 & 0 & 0 & 588 \\
+ & Mean posterior & — & — & — & — & — & 1.000 \\
+ & Observed accuracy & — & — & — & — & — & 0.981 \\[2pt]
+20,000 & Calls & 0 & 0 & 3 & 0 & 0 & 1,173 \\
+ & Mean posterior & — & — & 0.776 & — & — & 1.000 \\
+ & Observed accuracy & — & — & 0.000 & — & — & 0.982 \\[2pt]
+5,000 & Calls & 0 & 0 & 2 & 0 & 1 & 1,173 \\
+ & Mean posterior & — & — & 0.781 & — & 0.960 & 1.000 \\
+ & Observed accuracy & — & — & 0.000 & — & 0.000 & 0.983 \\[2pt]
+2,000 & Calls & 0 & 1 & 5 & 0 & 3 & 1,167 \\
+ & Mean posterior & — & 0.630 & 0.798 & — & 0.978 & 1.000 \\
+ & Observed accuracy & — & 1.000 & 0.600 & — & 0.667 & 0.984 \\[2pt]
+1,000 & Calls & 1 & 3 & 5 & 1 & 2 & 1,164 \\
+ & Mean posterior & 0.489 & 0.602 & 0.776 & 0.945 & 0.977 & 1.000 \\
+ & Observed accuracy & 0.000 & 0.667 & 0.600 & 1.000 & 1.000 & 0.985 \\[2pt]
+500 & Calls & 1 & 4 & 6 & 3 & 13 & 1,149 \\
+ & Mean posterior & 0.498 & 0.589 & 0.788 & 0.940 & 0.971 & 1.000 \\
+ & Observed accuracy & 0.000 & 0.500 & 0.833 & 1.000 & 0.923 & 0.981 \\[2pt]
+200 & Calls & 8 & 30 & 34 & 19 & 64 & 1,021 \\
+ & Mean posterior & 0.398 & 0.615 & 0.825 & 0.926 & 0.976 & 1.000 \\
+ & Observed accuracy & 0.625 & 0.600 & 0.676 & 0.842 & 0.938 & 0.982 \\[2pt]
+100 & Calls & 50 & 109 & 109 & 49 & 144 & 715 \\
+ & Mean posterior & 0.376 & 0.605 & 0.805 & 0.931 & 0.975 & 0.999 \\
+ & Observed accuracy & 0.400 & 0.569 & 0.743 & 0.735 & 0.924 & 0.985 \\
+\supbottomrule
+\end{tabular}\par}
+\vspace{2pt}
+
+\clearpage
+
+\supheading{table:4}{Supplementary Table 4. HLA genotyping with frequency-based and uniform priors in bulk and single-cell RNA-seq.}
+
+\textbf{A. Bulk RNA-seq.} We typed three loci in one donor from each of 13 MAGE populations using the same reads and candidate alleles under both priors. The uniform prior gives every unordered genotype equal weight. A correct call matches both reference alleles at G-group resolution. Bold marks the higher count or a tie.\par
+
+\par\vspace{4pt}
+{\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{5pt}\setlength{\extrarowheight}{3pt}
+\noindent\begin{tabular}{P{0.1967213}P{0.1557377}P{0.2540984}P{0.1967213}P{0.1967213}}
+\suptoprule
+\textbf{HLA read pairs} & \textbf{Donors} & \textbf{Genotypes changed} & \textbf{Correct with\newline{}frequency prior} & \textbf{Correct with\newline{}uniform prior} \\
+\supmidrule
+100 & 13 & 8/39 & \textbf{36/39} & 33/39 \\
+500 & 13 & 0/39 & \textbf{39/39} & \textbf{39/39} \\
+\supbottomrule
+\end{tabular}\par}
+\vspace{2pt}
+
+\medskip
+\textbf{B. Single-cell RNA-seq.} We used the same reads and candidate alleles for both priors. Each eligible donor contributed three loci per run, with one run at full input and two independently sampled cell sets at each smaller input size. A change denotes a different unordered two-field allele pair. Accuracy requires both alleles to match at G-group resolution, with missing calls scored as incorrect. Bold marks the higher accuracy or a tie.\par
+\medskip
+{\fontsize{10}{13}\selectfont\setlength{\tabcolsep}{0pt}\setlength{\extrarowheight}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\suptoprule
+Protocol & Cells & Donors & Locus tests & Changed & Frequency prior & Uniform prior \\
+ & & & & & Correct (\%) & Correct (\%) \\
+\supmidrule
+3$^{\prime}$ & All & 335 & 1,005 & 43 & \textbf{964 (95.92)} & 940 (93.53) \\
+ & 200 & 97 & 582 & 71 & \textbf{526 (90.38)} & 495 (85.05) \\
+ & 100 & 202 & 1,212 & 101 & \textbf{1,103 (91.01)} & 1,073 (88.53) \\
+ & 50 & 302 & 1,812 & 245 & \textbf{1,624 (89.62)} & 1,514 (83.55) \\
+ & 20 & 331 & 1,986 & 697 & \textbf{1,584 (79.76)} & 1,231 (61.98) \\
+ & 10 & 335 & 2,010 & 1,061 & \textbf{1,235 (61.44)} & 838 (41.69) \\
+5$^{\prime}$ & All & 19 & 57 & 3 & \textbf{56 (98.25)} & 53 (92.98) \\
+ & 200 & 10 & 60 & 0 & \textbf{60 (100.00)} & \textbf{60 (100.00)} \\
+ & 100 & 13 & 78 & 2 & \textbf{76 (97.44)} & \textbf{76 (97.44)} \\
+ & 50 & 18 & 108 & 9 & \textbf{105 (97.22)} & 98 (90.74) \\
+ & 20 & 18 & 108 & 24 & \textbf{99 (91.67)} & 80 (74.07) \\
+ & 10 & 18 & 108 & 38 & \textbf{95 (87.96)} & 70 (64.81) \\
+\supbottomrule
+\end{tabular*}\par}
+\clearpage
+\supheading{table:5}{Supplementary Table 5. Donors shared across single-cell, bulk and development cohorts.}
+
+Each entry counts donors whose identifiers matched across two cohorts. GSE205796 and GSE324622 shared no donor IDs with each other. The single-cell development cohort shared one donor with GEUVADIS and one with the bulk development cohort. GSE120221 and PRJNA744851 used study-specific identifiers.\par
+
+\par\vspace{4pt}
+{\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{5pt}\setlength{\extrarowheight}{3pt}
+\noindent\begin{tabular}{P{0.2394366}P{0.1408451}P{0.1056338}P{0.1690141}P{0.1549296}P{0.1901408}}
+\suptoprule
+\textbf{Single-cell cohort} & \textbf{GEUVADIS} & \textbf{MAGE} & \textbf{Bulk\newline{}development} & \textbf{Earlier bulk\newline{}test set C} & \textbf{Single-cell\newline{}development} \\
+\supmidrule
+GSE205796 & 9 & 9 & 5 & 0 & 0 \\
+GSE324622 & 35 & 20 & 6 & 3 & 0 \\
+\supbottomrule
+\end{tabular}\par}
+\vspace{2pt}
+
+\supheading{table:6}{Supplementary Table 6. Single-cell genotyping accuracy in fixed donor sets and after excluding shared donors.}
+
+Accuracy is the percentage of reference HLA-A, HLA-B and HLA-C allele copies recovered at G-group resolution. The fixed sets include donors with more than 200 cells containing HLA reads. After excluding shared donors (\textbf{Supplementary Table~5}), we used all eligible donors at each cell count. The difference is HLApost minus OptiType in percentage points (pp). For the fixed sets, 95\% confidence intervals (CIs) come from resampling donors. Bold marks the highest accuracy in each row, including ties.\par
+
+\par\vspace{4pt}
+{\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{5pt}\setlength{\extrarowheight}{3pt}
+\noindent\begin{tabular}{P{0.2317272}P{0.0841077}P{0.0758693}P{0.1254909}P{0.1131334}P{0.1116965}P{0.2579749}}
+\suptoprule
+\textbf{Analysis} & \textbf{Cells per donor} & \textbf{Donors} & \textbf{HLApost\newline{}(\%)} & \textbf{OptiType\newline{}(\%)} & \textbf{arcasHLA\newline{}(\%)} & \textbf{Difference (pp)\newline{}[95\% CI]} \\
+\supmidrule
+Fixed 10x 3\ensuremath{{}^{\prime}} & All & 97 & \textbf{98.11} & 97.59 & 85.40 & +0.52 [-0.86, 2.06] \\
+Fixed 10x 3\ensuremath{{}^{\prime}} & 200 & 97 & \textbf{94.85} & 87.63 & 74.31 & +7.22 [4.21, 10.40] \\
+Fixed 10x 3\ensuremath{{}^{\prime}} & 100 & 97 & \textbf{91.24} & 83.16 & 64.09 & +8.08 [5.33, 11.17] \\
+Fixed 10x 3\ensuremath{{}^{\prime}} & 50 & 97 & \textbf{87.97} & 76.20 & 22.16 & +11.77 [8.42, 15.21] \\
+Fixed 10x 3\ensuremath{{}^{\prime}} & 20 & 97 & \textbf{80.58} & 61.94 & 0.00 & +18.64 [15.38, 22.08] \\
+Fixed 10x 3\ensuremath{{}^{\prime}} & 10 & 97 & \textbf{71.05} & 50.00 & 0.00 & +21.05 [17.96, 24.23] \\
+Fixed 10x 5\ensuremath{{}^{\prime}} & All & 10 & 98.33 & \textbf{100.00} & 75.00 & -1.67 [-5.00, 0.00] \\
+Fixed 10x 5\ensuremath{{}^{\prime}} & 200 & 10 & \textbf{100.00} & \textbf{100.00} & 74.17 & +0.00 [0.00, 0.00] \\
+Fixed 10x 5\ensuremath{{}^{\prime}} & 100 & 10 & \textbf{100.00} & 98.33 & 71.67 & +1.67 [0.00, 5.00] \\
+Fixed 10x 5\ensuremath{{}^{\prime}} & 50 & 10 & \textbf{99.17} & \textbf{99.17} & 62.50 & +0.00 [-2.50, 2.50] \\
+Fixed 10x 5\ensuremath{{}^{\prime}} & 20 & 10 & \textbf{98.33} & 90.83 & 50.83 & +7.50 [2.50, 13.33] \\
+Fixed 10x 5\ensuremath{{}^{\prime}} & 10 & 10 & \textbf{99.17} & 96.67 & 53.33 & +2.50 [-0.83, 6.67] \\
+10x 3\ensuremath{{}^{\prime}} after exclusions & All & 248 & \textbf{97.11} & 94.42 & 67.74 & +2.69 \\
+10x 3\ensuremath{{}^{\prime}} after exclusions & 200 & 71 & \textbf{93.43} & 83.92 & 69.13 & +9.51 \\
+10x 3\ensuremath{{}^{\prime}} after exclusions & 100 & 144 & \textbf{92.36} & 85.82 & 68.92 & +6.54 \\
+10x 3\ensuremath{{}^{\prime}} after exclusions & 50 & 218 & \textbf{92.09} & 83.33 & 20.49 & +8.75 \\
+10x 3\ensuremath{{}^{\prime}} after exclusions & 20 & 245 & \textbf{86.39} & 72.65 & 0.00 & +13.74 \\
+10x 3\ensuremath{{}^{\prime}} after exclusions & 10 & 248 & \textbf{75.64} & 59.68 & 0.00 & +15.96 \\
+\supbottomrule
+\end{tabular}\par}
+\vspace{2pt}
+
+\clearpage
+
+\supheading{table:7}{Supplementary Table 7. Completed genotyping runs by sequencing protocol and input size.}
+
+Each entry gives completed runs divided by attempted runs for the timing comparison in \textbf{Table~5} of the main text. Each eligible donor contributed one full-input run and two subsampled runs per tool. Counts use the final status after retries. All 20 OptiType failures at 10 cells came from GSE120221.\par
+
+\par\vspace{4pt}
+{\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{5pt}\setlength{\extrarowheight}{3pt}
+\noindent\begin{tabular}{P{0.1599094}P{0.2251456}P{0.2049817}P{0.2049817}P{0.2049817}}
+\suptoprule
+\textbf{Data type} & \textbf{Input} & \textbf{HLApost} & \textbf{OptiType} & \textbf{arcasHLA} \\
+\supmidrule
+Bulk & Full depth & 463/463 & 463/463 & 463/463 \\
+Bulk & 100 read pairs & 926/926 & 926/926 & 926/926 \\
+10x 3\ensuremath{{}^{\prime}} & All cells & 335/335 & 335/335 & 335/335 \\
+10x 3\ensuremath{{}^{\prime}} & 10 cells & 670/670 & 650/670 & 670/670 \\
+10x 5\ensuremath{{}^{\prime}} & All cells & 19/19 & 19/19 & 19/19 \\
+10x 5\ensuremath{{}^{\prime}} & 10 cells & 36/36 & 36/36 & 36/36 \\
+\supbottomrule
+\end{tabular}\par}
+\vspace{2pt}
+
+\supheading{table:8}{Supplementary Table 8. Completed genotyping runs by cohort.}
+
+Each entry gives completed runs divided by attempted runs. Full input uses all extracted HLA read pairs for bulk RNA-seq or all cells containing HLA reads for single-cell RNA-seq. Reduced input uses 100 HLA read pairs or 10 cells per donor, respectively.\par
+
+\par\vspace{4pt}
+{\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{5pt}\setlength{\extrarowheight}{3pt}
+\noindent\begin{tabular}{P{0.2276767}P{0.1160604}P{0.1413807}P{0.1160604}P{0.1413807}P{0.1160604}P{0.1413807}}
+\suptoprule
+ & \multicolumn{2}{c}{\textbf{HLApost}} & \multicolumn{2}{c}{\textbf{OptiType}} & \multicolumn{2}{c}{\textbf{arcasHLA}} \\
+\textbf{Cohort} & \textbf{Full} & \textbf{Reduced} & \textbf{Full} & \textbf{Reduced} & \textbf{Full} & \textbf{Reduced} \\
+\supmidrule
+GEUVADIS & 267/267 & 534/534 & 267/267 & 534/534 & 267/267 & 534/534 \\
+MAGE & 196/196 & 392/392 & 196/196 & 392/392 & 196/196 & 392/392 \\
+GSE120221 & 19/19 & 38/38 & 19/19 & 18/38 & 19/19 & 38/38 \\
+GSE205796 & 48/48 & 96/96 & 48/48 & 96/96 & 48/48 & 96/96 \\
+GSE324622 & 268/268 & 536/536 & 268/268 & 536/536 & 268/268 & 536/536 \\
+PRJNA744851 & 19/19 & 36/36 & 19/19 & 36/36 & 19/19 & 36/36 \\
+\supbottomrule
+\end{tabular}\par}
+\vspace{2pt}
+
+\supheading{table:9}{Supplementary Table 9. OptiType-to-HLApost runtime ratios on matched samples.}
+
+For each run completed by all three callers, we divided OptiType wall time by HLApost wall time. We took the median ratio within each donor across subsamples, then summarized donor ratios by their median and interquartile range (IQR). A ratio of 3.95 means that OptiType took 3.95 times as long as HLApost.\par
+
+\par\vspace{4pt}
+{\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{5pt}\setlength{\extrarowheight}{3pt}
+\noindent\begin{tabular}{P{0.1645638}P{0.2236601}P{0.1676911}P{0.1599267}P{0.2841583}}
+\suptoprule
+\textbf{Data type} & \textbf{Input} & \textbf{Matched runs} & \textbf{Donors} & \textbf{Median ratio [IQR]} \\
+\supmidrule
+Bulk & Full depth & 463 & 463 & 3.95 [3.20, 4.78] \\
+Bulk & 100 read pairs & 926 & 463 & 9.34 [8.49, 10.23] \\
+10x 3\ensuremath{{}^{\prime}} & All cells & 335 & 335 & 2.35 [1.98, 2.59] \\
+10x 3\ensuremath{{}^{\prime}} & 10 cells & 650 & 331 & 2.85 [2.66, 3.10] \\
+10x 5\ensuremath{{}^{\prime}} & All cells & 19 & 19 & 11.54 [7.15, 14.52] \\
+10x 5\ensuremath{{}^{\prime}} & 10 cells & 36 & 18 & 3.78 [3.52, 3.85] \\
+\supbottomrule
+\end{tabular}\par}
+\vspace{2pt}
+
+\clearpage
+
+\supheading{table:10}{Supplementary Table 10. Allelic RNA fraction error and depletion calls in mixtures with known genotypes.}
+
+We supplied both source alleles to HLApost. At each read depth, 30 source pairs and two draws per pair gave 60 mixtures at each of six target fractions (360 mixtures per depth).\par
+
+\smallskip\noindent\textbf{A. Accuracy of the fraction estimate.} Mean absolute error averages the absolute difference between the estimated and expected RNA fractions. The expected fraction accounts for the read counts drawn from each source and their locus assignment rates. The binomial reference uses the number of informative fragments. Empirical coverage is the proportion of mixtures whose 95\% credible interval contains the expected fraction \scitep{Morris2019}.\par
+
+\par\vspace{4pt}
+{\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{4pt}\setlength{\extrarowheight}{3pt}
+\noindent\begin{tabular}{P{0.21}P{0.265}P{0.22}P{0.305}}
+\suptoprule
+\textbf{HLA read pairs} & \textbf{Mean absolute error\newline{}(percentage points)} & \textbf{Error / binomial\newline{}reference} & \textbf{Intervals covering the\newline{}expected fraction} \\
+\supmidrule
+200 & 4.39 & 0.96 & 347/360 (96.4\%) \\
+1,000 & 2.10 & 1.03 & 347/360 (96.4\%) \\
+5,000 & 1.16 & 1.27 & 323/360 (89.7\%) \\
+20,000 & 0.87 & 1.92 & 254/360 (70.6\%) \\
+\supbottomrule
+\end{tabular}\par}
+\vspace{2pt}
+
+\smallskip\noindent\textbf{B. Mixtures called depleted at each target RNA fraction.} In this study, HLApost calls an allele depleted when the upper endpoint of its 95\% credible interval falls below 20\%. Each column gives calls out of 60 mixtures.\par
+
+\par\vspace{4pt}
+{\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{4pt}\setlength{\extrarowheight}{3pt}
+\noindent\begin{tabular}{P{0.22}P{0.13}P{0.13}P{0.13}P{0.13}P{0.13}P{0.13}}
+\suptoprule
+\textbf{HLA read pairs} & \textbf{2\%} & \textbf{5\%} & \textbf{10\%} & \textbf{20\%} & \textbf{35\%} & \textbf{50\%} \\
+\supmidrule
+200 & 58/60 & 39/60 & 10/60 & 0/60 & 0/60 & 0/60 \\
+1,000 & 60/60 & 60/60 & 55/60 & 2/60 & 0/60 & 0/60 \\
+5,000 & 60/60 & 60/60 & 60/60 & 6/60 & 0/60 & 0/60 \\
+20,000 & 60/60 & 60/60 & 60/60 & 6/60 & 0/60 & 0/60 \\
+\supbottomrule
+\end{tabular}\par}
+\vspace{2pt}
+
+\supheading{table:11}{Supplementary Table 11. Genotype recovery and interval coverage for allelic RNA fractions.}
+
+Counts are out of 60 mixtures. An exact genotype matches both source alleles at two-field resolution. Coverage means that the 95\% credible interval includes the expected fraction from the mixture design. For the 2\% target at 20,000 read pairs, we also checked whether the interval included the observed source fraction among reads assigned to the target locus. A dash indicates that this check was performed only for that condition.\par
+
+\par\vspace{4pt}
+{\fontsize{9}{11.5}\selectfont\setlength{\tabcolsep}{5pt}\setlength{\extrarowheight}{3pt}
+\noindent\begin{tabular}{P{0.15}P{0.13}P{0.14}P{0.22}P{0.18}P{0.18}}
+\suptoprule
+ &  & \multicolumn{2}{c}{\textbf{Genotype inferred}} & \multicolumn{2}{c}{\textbf{Genotype supplied}} \\
+\textbf{HLA read pairs} & \textbf{Target fraction} & \textbf{Exact genotype} & \textbf{Exact genotype and expected fraction covered} & \textbf{Expected fraction covered} & \textbf{Observed fraction covered} \\
+\supmidrule
+200 & 2\% & 2/60 & 1/60 & 59/60 & — \\
+1,000 & 2\% & 0/60 & 0/60 & 59/60 & — \\
+5,000 & 2\% & 0/60 & 0/60 & 52/60 & — \\
+20,000 & 2\% & 0/60 & 0/60 & 19/60 & 26/60 \\
+20,000 & 5\% & 26/60 & 24/60 & 37/60 & — \\
+20,000 & 10\% & 60/60 & 43/60 & 43/60 & — \\
+20,000 & 20\% & 60/60 & 51/60 & 51/60 & — \\
+20,000 & 35\% & 60/60 & 51/60 & 51/60 & — \\
+20,000 & 50\% & 60/60 & 53/60 & 53/60 & — \\
+\supbottomrule
+\end{tabular}\par}
+\vspace{2pt}
+
+\clearpage
+
+{\fontsize{14}{17}\selectfont\bfseries SUPPLEMENTARY NOTES\par}
+\begingroup\fontsize{11.5}{14}\selectfont
+
+\supheading{note:1}{Supplementary Note 1. Benchmark scoring and bulk results}
+
+We scored HLA-A, HLA-B and HLA-C allele copies using the G groups in IPD-IMGT/HLA \scitep{robinson2020ipd}. At each locus, we paired predicted and reference alleles to maximize the number of matches. We counted both copies of homozygotes, accepted documented reference alternatives and scored missing calls as incorrect. We averaged scores across loci and, for downsampled inputs, across the two seeds within each individual. For each bulk caller, the full-input analysis used 463 runs and 2,778 allele copies. Each downsampled read count used 926 runs and 5,556 allele copies. Supplementary Figures~S2--S4 report call rates and accuracy among called loci separately.\par
+
+We report the mean paired individual difference in percentage points with a 95\% percentile interval from 2,000 bootstrap resamples of individuals \scitep{Efron1981}. We used the paired signed-rank test \scitep{Wilcoxon1945} with two-sided alternatives and omitted zero differences. The bulk HLApost--OptiType comparison uses one family of eight read counts, with the sequential adjustment of \scitet{Holm1979}. Percentile intervals estimate the mean paired difference. Signed-rank tests assess a shift in the paired differences. For resource-limited jobs, we increased the resources and reran with the same inputs, software, reference database and options. The supplied data files \texttt{archived-bulk\_by\_read\_length.csv} and \texttt{archived-sc\_by\_read\_length.csv} also give the original stratified contrasts, bootstrap limits and multiplicity-adjusted signed-rank results. Those archive tables used seed 20261026 and performed Holm adjustment across all rows of each archive table. The eight-contrast bulk verification below uses its own family and seed. The archived arcasHLA workflow typed HLA-A, HLA-B and HLA-C with its default read filters and two threads.\par
+
+At full input, OptiType and arcasHLA achieved 99.28\% and 98.52\% accuracy. The paired HLApost--OptiType difference was $-0.04$ percentage points (95\% CI $-0.32$ to 0.29), rising to 1.84 points at 1,000 pairs, 10.42 at 200 pairs and 20.66 at 100 pairs. arcasHLA returned two of 2,778 locus genotypes at 200 pairs, both correct at G-group resolution, and none at 100 pairs. All 926 runs at either read count exited with status zero.\par
+
+RNA2HLA \scitep{Chelysheva2021RNA2HLA}, seq2HLA \scitep{Boegel2012} and HLAminer \scitep{Warren2012HLAminer} had complete scores in both cohorts at full input and at 1,000, 500 and 100 pairs (\textbf{Supplementary Table~1}). HLApost had higher accuracy at each of those input sizes. At 100 pairs, accuracy was 54.21\% for RNA2HLA, 44.64\% for seq2HLA and 1.19\% for HLAminer.\par
+
+At 100 read pairs, HLApost accuracy across the 463 donors was 91.97\% in the first subsample and 92.37\% in the second. At 200 pairs, the corresponding values were 96.54\% and 96.65\%. The file \texttt{bulk-accuracy-by-seed.tsv} gives the numerator and denominator for each of the two existing seeds at all seven reduced depths.\par
+
+\medskip\noindent\textbf{Paired bulk results for main Table 4.} Each row compares HLApost with OptiType across the same 463 donors. For the intervals below we sampled donors without stratification with replacement, using NumPy PCG64, seed 20261123, and 2,000 draws at each read count in the order shown. We used the normal approximation to the signed-rank statistic with zero differences omitted, tie correction and no continuity correction.\par
+\smallskip\noindent\begin{tabular}{lrrr}
+\suptoprule
+HLA read pairs & Difference (pp) & 95\% bootstrap interval (pp) & Holm-adjusted $P$ \\
+\supmidrule
+Full & -0.04 & -0.32 to 0.29 & 1.000 \\
+20,000 & -0.02 & -0.31 to 0.27 & 1.000 \\
+5,000 & 0.27 & -0.04 to 0.59 & 0.486 \\
+2,000 & 0.88 & 0.47 to 1.30 & $<0.001$ \\
+1,000 & 1.84 & 1.35 to 2.38 & $<0.001$ \\
+500 & 4.21 & 3.49 to 4.97 & $<0.001$ \\
+200 & 10.42 & 9.31 to 11.57 & $<0.001$ \\
+100 & 20.66 & 19.33 to 22.14 & $<0.001$ \\
+\supbottomrule\end{tabular}\par
+
+\supheading{note:2}{Supplementary Note 2. Genotype posterior calibration and the population prior}
+
+We evaluated the reported allele-pair posterior in MAGE. A call was correct if both alleles matched the reference at G-group resolution. Across the tested read counts, 8,150 of 8,820 locus records had a posterior of at least 0.99, and 98.28\% of those calls were correct. All 588 full-input records and 715 of 1,176 records at 100 pairs passed the threshold. Eleven retained calls were incorrect at each of those input sizes (\textbf{Supplementary Tables~2--3}).\par
+
+The frequency prior used the same unweighted mean across the five archived arcasHLA population columns for every sample. In the MAGE pilot, the flat genotype prior changed 8/39 calls at 100 pairs. Fully correct G-group genotypes decreased from 36/39 to 33/39. Both priors recovered 39/39 at 500 pairs (\textbf{Supplementary Table~4}). For single-cell data, we retained the candidate panel selected by the standard workflow, including any additional rare candidates. We then rescored each unordered genotype with equal prior weight. Some rare alleles tied at the candidate selection cutoff. The archived candidate lists fixed the selection in these ties. At 10 cells per donor, the frequency prior increased the proportion of fully correct G-group genotypes from 41.69\% to 61.44\% in the 3$^{\prime}$ cohorts and from 64.81\% to 87.96\% in the 5$^{\prime}$ cohort (Supplementary Table~4B). Both priors yielded the same number of calls at each input size. The frequency-based rerun reproduced all archived calls and G-group scores across 9,126 locus evaluations.\par
+
+The MAGE run manifest identifies NA11919 as SRR37907958, the corrected accession listed by the \href{https://github.com/mccoy-lab/MAGE\#readme}{MAGE study}. All 330,980 paired HLA fragments for this donor carried that accession in both FASTQ headers. HG00237 was absent from the 196-donor set.\par
+
+Allele frequencies came from the \texttt{hla\_freq.tsv} table distributed with arcasHLA \scitep{Orenbuch2020}. The accompanying file \texttt{frequency-table.txt} gives its SHA-256 digest. No ancestry labels were used to select frequencies. In GEUVADIS and MAGE, respectively, 1,599/1,602 and 1,173/1,176 full-depth reference allele copies had a G-group representative in the initial panel. Of the six outside that panel, three were represented among retrievable rare candidates. All three were recovered at full input, compared with five of six corresponding seed-level calls at 100 read pairs. The 196 donors represented 13 sampling populations, with 2--27 donors per population. The accompanying file \texttt{mage-population-results.tsv} gives allele accuracy, the number of retained calls and high-posterior errors for every population at each read count. All population strata use the same frequency prior. The pilot did not estimate the effect of ancestry-matched priors.\par
+
+\supheading{note:3}{Supplementary Note 3. Single-cell eligibility and donor overlap}
+
+A donor was eligible for downsampling when the number of cells with HLA reads exceeded the target cell count. Full input used all such cells. For the bone marrow cohort GSE120221 \scitep{Oetjen2018}, we used the molecular HLA calls reported by \scitet{Solomon2023}. For GSE205796 \scitep{Schott2022}, reference genotypes came from sequence-based typing for 45 donors \scitep{gourraud2014hla} and exome-based calls for three donors \scitep{abirached2018immune}. For GSE324622 \scitep{jones2026trinity}, we used published exome-based calls, and the 5\ensuremath{{}^{\prime}} cohort used the AllType NGS genotypes reported by \scitet{Minervina2022}. Supplementary Figure~S1 shows the distribution of reads across HLA class I exons in each cohort.\par
+
+Across the three 10x 3\ensuremath{{}^{\prime}} cohorts, the paired HLApost--OptiType difference ranged from $-0.69$ to $+2.99$ percentage points at full input. At 10 cells the differences were 24.13 points in GSE205796, 26.32 in GSE120221 and 14.55 in GSE324622. All three 95\% intervals were above zero. The corresponding combined v3.1 accuracies were 80.14\% and 64.14\%, and the v2 accuracies were 31.14\% and 4.82\%. arcasHLA scored 0\% at 20 and 10 cells. The cohorts differed in cell source, chemistry and read length.\par
+
+In the fixed 3\ensuremath{{}^{\prime}} set of 97 donors, the 10-cell difference was 21.05 points (95\% CI 17.96--24.23). In the fixed 5\ensuremath{{}^{\prime}} set of 10 donors it was 2.50 points (95\% CI $-0.83$ to 6.67). After excluding known overlaps, 10-cell accuracy in the 3\ensuremath{{}^{\prime}} datasets was 75.64\% for HLApost and 59.68\% for OptiType across 248 eligible donors (\textbf{Supplementary Tables~5 and 6}).\par
+
+In GSE120221, GSE205796, GSE324622 and PRJNA744851, respectively, 61,969 of 76,534, 19,255 of 20,129, 32,904 of 37,119 and 5,256 of 5,275 study-assigned cells contributed an extracted HLA read. We retained the first qualifying read per library or reaction, cell barcode and UMI. The key does not include gene identity, so UMI reuse can merge distinct molecules within a cell. GSE120221 used corrected CB/UB tags. For the other cohorts, extraction used the R1 barcode and UMI without further consensus calling or UMI correction.\par
+In two GSE205796 libraries, including the 3$^{\prime}$ UTR in the extraction reference increased the number of retained reads from 556,374 to 3,950,587 and from 502,633 to 3,671,042. This experiment measured the effect on read recovery. Genotyping accuracy with each caller's native whole-transcriptome pipeline was not evaluated. The study-specific identifiers in GSE120221 and PRJNA744851 precluded a complete cross-study donor match.\par
+
+\supheading{note:4}{Supplementary Note 4. Timing scope and run completion}
+
+The GEUVADIS, MAGE, GSE205796, GSE324622 and PRJNA744851 benchmark scripts specify HiPerGator's \texttt{hpg-default} partition. The \href{https://docs.rc.ufl.edu/scheduler/node_features/}{University of Florida node inventory} lists AMD EPYC 7702 processors, 128 cores and approximately 1 TB RAM per node. We measured elapsed time (seconds) and peak resident set size (MiB) from prepared HLA FASTQ files, excluding read extraction, downsampling, OptiType input staging and output scoring. HLApost used one thread per run, OptiType and arcasHLA two each. Main \textbf{Table~5} weights cohort medians by successful runs.\par
+
+\textbf{Supplementary Tables~7--8} report completion counts. In matched runs (\textbf{Supplementary Table~9}), the median OptiType-to-HLApost runtime ratio was 3.95 at full bulk input and 9.34 at 100 HLA read pairs. At 10 cells, OptiType completed 650/670 runs. All 20 failures had empty alignment tables in GSE120221. Across four cell counts, 31 failures involved empty alignment tables and one involved a solver constraint. Initial MAGE allocations requested 24 CPUs and 160 GiB each. Separate phases allowed up to six full-depth OptiType, 12 other comparator or 24 HLApost processes per allocation. All 40 resubmitted full-input OptiType runs completed. The retry script requested one allocation per run.\par
+
+\supheading{note:5}{Supplementary Note 5. Validation of allelic RNA fractions}
+
+For \textbf{Figure 4A and B} and \textbf{main Table 6}, the two true source alleles were supplied for quantification. The 95\% intervals were evaluated against the design-expected proportion accounting for the integer number of read pairs drawn from each source. At 20,000 pairs, coverage across all mixtures was 254/360 (70.6\%; \textbf{Supplementary Table~10}).\par
+
+At the 0.02 target and 20,000 pairs, no mixture had the correct two-field genotype when the genotype had to be inferred. With the true genotype supplied, coverage was 19/60 against the design-expected proportion and 26/60 against the realized source proportion among locus-assigned reads (\textbf{Supplementary Table~11}). We used HLApost locus assignments to calculate the realized source proportion.\par
+
+At 200 and 20,000 pairs, paired MAE differences between HLApost and arcasHLA-quant \scitep{Filip2023} were 0.07 (95\% CI $-0.41$ to 0.47) and $-0.21$ percentage points (95\% CI $-0.66$ to 0.08). Median informative-fragment counts were 40 at 200 pairs and 195 at 1,000 pairs. MAE was close to the approximate binomial reference at both input sizes and reached 1.92 times the reference at 20,000 pairs. At the 0.20 decision boundary, 10.0\% of mixtures met the depletion criterion at 20,000 pairs (95\% source-pair bootstrap CI 1.7--21.7\%). No mixtures with target fractions of 0.35 or 0.50 met the criterion.\par
+
+In the Cancer Cell Line Encyclopedia (CCLE) \scitep{ghandi2019ccle}, HLApost returned heterozygous RNA calls at 89 of 90 loci in each of the balanced and imbalanced groups with positive minor-allele DNA copy number. For minor-allele DNA fractions of 1/4, 1/3 and 1/2, the median folded RNA fractions were 0.282, 0.347 and 0.414. Folding can shift RNA estimates below 0.5 even at balanced loci.\par
+
+Of 81 eligible source donor--locus records, 70 met the full-depth HLApost agreement criterion. Among the other 11, HLApost called a different homozygote in five and a heterozygote in six. The main experiment reused 54 donors and included only four HLA-B source pairs. In a sensitivity check with three excluded, independently typed homozygotes, six mixtures per target were evaluated. The supplied-genotype intervals covered six of six targets at 0.02 and four of six at 0.50. The 18-condition grid check used six source pairs, three fractions and 20,000 read pairs per mixture. Increasing the quantification grid from 400 to 1,600 points moved interval endpoints by at most 0.158 percentage points and changed no depletion call. Doubling $\eta$ to 0.04 changed one depletion call and four coverage outcomes. Halving or doubling $\epsilon_{\rm seq}$ changed neither outcome. Widening the typing grid to 0.05--0.95 increased exact typing at target 0.05 from 6/30 to 12/30 in one 200-pair draw. At target 0.02 neither grid recovered the correct genotype in those 30 mixtures.\par
+In the 60 mixtures with target 0.02 and 20,000 pairs, the fraction among locus-assigned source reads ranged from 1.34\% to 2.59\% (median 1.99\%). The realized fraction is conditional on the same locus-assignment procedure used for inference.\par
+The CCLE panel comprised 32 lines selected for high-confidence loss of heterozygosity, 30 for balanced copy number, 30 for imbalanced copy number and one other line. We obtained allele-specific copy numbers from the DepMap 24Q4 release \scitep{DepMap24Q4}, using the PureCN \scitep{Riester2016} hg38 segment fields \texttt{MinorAllele\allowbreak{}AbsoluteCN} and \texttt{SegmentAbsoluteCN}. Their ratio gives the locus-level minor-allele DNA fraction. We folded the RNA fraction independently as $\min(\beta,1-\beta)$, without phasing either named HLA allele to the DNA-minor haplotype. For the 89 balanced loci we simulated binomial read counts at fraction 0.5 using the observed informative-fragment count per locus. Across 10,000 draws, the central 95\% range of the median folded fraction was 49.72--49.83\%, compared with 41.4\% in the RNA data. Sampling and folding alone did not reproduce the observed median.\par
+
+\supheading{note:6}{Supplementary Note 6. Merkel cell carcinoma case study}
+
+Patient 9245-3 received autologous CD8\textsuperscript{+} T cells directed against Merkel cell polyomavirus antigens together with the anti-PD-L1 antibody avelumab. The infused cells included HLA-A*02:01-restricted and HLA-B35-restricted populations. \scitet{Paulson2018} reported that the HLA-A*02:01-restricted population persisted, that the patient achieved a complete response and relapsed at one site about 18 months after treatment began, and that HLA-A expression fell at relapse. Pan-HLA-ABC staining remained detectable, and whole-exome sequencing showed an unchanged HLA-A sequence.\par
+
+The inferred allele pairs from blood were A*02:01/A*03:01, B*35:01/B*44:02 and C*04:01/C*05:01. HLA-B*35:01 contributed 44.6\% in blood immune cells, 43.1\% in tumor-infiltrating immune cells and 3.7\% in tumor cells. HLA-C*04:01 contributed 47.9\%, 49.1\% and 6.2\%, respectively. \scitet{Darby2020} grouped blood and biopsy immune cells and reported the depleted HLA-C allele as C1. The imbalance agreed at the locus level. In that study, the depleted HLA-B and HLA-C alleles accounted for 13.4\% and 6.3\% in tumor cells and 50.4\% and 46.8\% in the combined non-tumor group. The HLApost and scHLAcount tumor fractions were 57.4\% and 39.7\% for HLA-A*02:01 and 3.7\% and 13.4\% for HLA-B*35:01. arcasHLA quant gave 4.6\% and 6.7\% for the preferentially depleted HLA-B and HLA-C alleles. The first allele listed above had a lower RNA fraction in tumor than in blood at 18/32 informative HLA-A sites, 35/35 HLA-B sites and 24/25 HLA-C sites. Sites on the same molecules can be dependent.\par
+
+For \textbf{Figure 5B}, we multiplied the raw mean HLA gene UMI count per cell by the estimated fraction for each allele. The abundance for that allele in tumor-infiltrating immune cells was set to 100\%. The estimated tumor abundances for HLA-B*35:01 and HLA-C*04:01 were 0.50\% and 0.64\% of their respective immune-cell reference values. Their partner alleles were at 9.86\% and 9.34\%.\par
+
+For \textbf{Figure 5C}, we inferred the HLA genotype from peripheral-blood immune-cell RNA-seq and held it fixed across tumor subsamples. HLA-B*35:01 and HLA-C*04:01 met the depletion criterion in each of five 50-cell subsamples. The five subsamples covered 245 distinct cells from the same tumor, with at most two cells shared by any two subsamples.\par
+\par\noindent For cell group $g$, gene $l$ and allele $a$, we estimated $A_{g,a}=(\sum_{i\in g}U_{i,l}/N_g)\hat\beta_{g,a}$ and reported $100A_{\mathrm{tumor},a}/A_{\mathrm{immune},a}$, taking the tumor-infiltrating immune population as reference. The UMI means used 5,748 blood, 4,737 tumor and 121 tumor-infiltrating immune cells, including cells with zero counts for the gene. The group genotype fractions came from HLA-positive cells. Raw counts were not normalized by total cellular UMIs. The fraction estimates include the model background term. Cellular RNA content and capture efficiency can also affect the abundance ratios. To quantify uncertainty from the allele fractions, we held the observed gene-level UMI means fixed and evaluated the tumor-to-immune ratio on all pairs of fraction-grid points, weighted by the product of the two group posterior masses. The resulting equal-tailed 95\% intervals for the relative abundances of HLA-B*35:01 and HLA-C*04:01 were 0.44--0.55\% and 0.57--0.69\% of their respective immune-cell values. For HLA-A*02:01 and HLA-A*03:01 the estimates were 0.79\% and 1.02\%, with conditional intervals of 0.73--0.84\% and 0.92--1.13\%. All six estimates and intervals appear in \textbf{Table~7} of the main text and in \texttt{case-conditional-abundance.tsv}. These intervals condition on observed UMI means and do not propagate cell-sampling variability.\par
+Across chromosome 6 RNA sites with available depth, tumor alternative-allele fractions at or below 10\% or at or above 90\% were found at 15/20 sites in HLA-B, 5/16 in HLA-C and 5/58 nearby non-HLA sites. These are within-patient RNA observations. Establishing chromosomal loss would require matched, phased DNA.\par
+
+\supheading{note:7}{Supplementary Note 7. HLA genotypes of the two 10x libraries in GSE111912}
+
+The \href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111912}{GEO record for GSE111912} lists GM12891 (1000 Genomes ID NA12891) as the source of both 10x libraries \scitep{Zhang2019}. We analyzed each library separately using all HLA reads retained after UMI deduplication. GSM3044891 (SRR6844906) contributed 32,363 reads from 1,567 cells and GSM3044892 (SRR6844907) contributed 180,388 reads from 6,303 cells. HLApost and OptiType inferred the same two-field genotypes in both libraries. We compared these calls with the exome-based HLA genotypes in \href{https://doi.org/10.1371/journal.pone.0206512.s010}{Table~S2} of \scitet{abirached2018immune}, counting matching allele copies at each locus regardless of allele order.\par
+\par\vspace{4pt}
+{\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{0pt}\setlength{\extrarowheight}{2pt}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrlr@{}}
+\suptoprule
+\textbf{Locus} & \textbf{Both libraries} & \textbf{NA12878} & \textbf{Matches} & \textbf{NA12891} & \textbf{Matches} \\
+\supmidrule
+HLA-A & A*01:01/A*11:01 & A*01:01/A*11:01 & 2/2 & A*01:01/A*24:02 & 1/2 \\
+HLA-B & B*08:01/B*56:01 & B*08:01/B*56:01 & 2/2 & B*07:02/B*08:01 & 1/2 \\
+HLA-C & C*01:02/C*07:01 & C*01:02/C*07:01 & 2/2 & C*07:01/C*07:02 & 1/2 \\
+\supbottomrule
+\end{tabular*}\par}
+\vspace{4pt}
+In each library, both callers matched all six allele copies of NA12878 and three of six copies of NA12891. We used NA12878 as the scoring reference for both libraries during method development. Neither library contributed to the reported benchmark results.\par
+\label{notes-end}\endgroup
+\clearpage
+
+\supheading{alg:S1}{Supplementary Algorithm S1. Probabilistic HLA genotype inference}
+\medskip
+
+\begin{supalgorithmbox}
+\begin{algorithmic}[1]
+\Require HLA-associated fragments \(R\), common candidate panels \(\{\mathcal A_l\}\), decoy references, the archived population-frequency table and, for bulk RNA-seq, a rare-allele panel.
+\Ensure The reported diploid allele pair or G-group pair and its model-based posterior probability.
+\State Set \(\epsilon_{\rm seq}=0.01\) and \(\eta=0.02\).
+\State Compute each allele's mean frequency across the five population columns.
+\For{each fragment \(r_i\in R\)}
+    \State Find candidate ungapped offsets on both strands using exact 12-mer seeds.
+    \State For bulk reads, require at least \(\min(\text{read length},30)\) bases of reference overlap.
+    \State Compute best mismatch counts, ignoring padded and ambiguous bases. Sum the best mate counts if both are finite and use the one finite count if only one is available.
+    \State Mark missing matches and counts above \(\lceil0.06\ell\rceil\) incompatible, where \(\ell\) is the sequenced length of the scored mate or mates, or the length of the single-end read.
+    \State Retain the fragment at target locus \(l\) only if its best compatible match is strictly better than the best match at every other target or decoy locus.
+\EndFor
+\For{each target locus \(l\in\{\mathrm{HLA\text{-}A},\mathrm{HLA\text{-}B},\mathrm{HLA\text{-}C}\}\)}
+    \State Group fragments with identical candidate-wise counts and incompatibility flags into evidence classes \(\mathcal E_l=\{(e_c,n_c)\}\).
+    \State \(P\gets\) \Call{ScorePanel}{$\mathcal A_l,\mathcal E_l$}.
+    \If{the input is bulk RNA-seq}
+        \State Identify the initial MAP allele pair. Rank rare full-length alleles by net mismatch gain when replacing one allele of that pair.
+        \State Add at most ten candidates with positive net gain and better matches for at least two distinct read pairs. Floor each new candidate's mean frequency at \(10^{-6}\), using \(10^{-6}\) when unlisted.
+        \If{any candidates were added}
+            \State Rebuild the evidence classes for the expanded panel with locus assignments fixed. Set \(P\gets\) \Call{ScorePanel}{$\mathcal A_l,\mathcal E_l$} using the updated panel and classes.
+        \EndIf
+        \State Report the MAP allele pair and its posterior probability.
+    \Else
+        \State Sum allele-pair probabilities by unordered G-group pair, preserving both copies. Report the highest-posterior G-group pair and its probability.
+    \EndIf
+\EndFor
+\Function{ScorePanel}{$\mathcal A,\mathcal E$}
+    \State Floor frequency weights at the smallest positive weight in the locus panel, using \(10^{-6}\) if all are zero, then normalize to obtain \(f_a\).
+    \State Compute \(p_a(e_c)=\epsilon_{\rm seq}^{m_{ca}}/L_a\) for compatible matches and zero otherwise.
+    \State Set \(u_c=\operatorname{mean}_{a\in\mathcal A}p_a(e_c)+\epsilon_{\rm seq}^3/\overline L\), where \(\overline L\) is the mean representative coding length.
+    \For{each unordered pair \(G=(a,b)\)}
+        \State Set \(P(G)=f_a^2\) if \(a=b\) and \(2f_af_b\) otherwise.
+        \If{\(a=b\)}
+            \State \(\ell_{\rm marg}(G)\gets\sum_c n_c\log[(1-\eta)p_a(e_c)+\eta u_c]\).
+        \Else
+            \For{each \(\beta_j\in\{0.20,0.25,\ldots,0.80\}\)}
+                \State \(q_c\gets\beta_jp_a(e_c)+(1-\beta_j)p_b(e_c)\) for each class.
+                \State \(\ell(G,\beta_j)\gets\sum_c n_c\log[(1-\eta)q_c+\eta u_c]\).
+            \EndFor
+            \State Normalize the typing-grid weights \(w_j\propto[\beta_j(1-\beta_j)]^2\).
+            \State \(\ell_{\rm marg}(G)\gets\operatorname{logsumexp}_j[\log w_j+\ell(G,\beta_j)]\).
+        \EndIf
+        \State \(s(G)\gets\ell_{\rm marg}(G)+\log P(G)\).
+    \EndFor
+    \State \Return \(P(G\mid R)=\exp[s(G)-\operatorname{logsumexp}_{g}s(g)]\) for all candidate pairs.
+\EndFunction
+\end{algorithmic}
+\end{supalgorithmbox}
+
+\clearpage
+
+\supheading{alg:S2}{Supplementary Algorithm S2. Posterior estimation of the allelic RNA fraction}
+\medskip
+
+\begin{supalgorithmbox}
+\begin{algorithmic}[1]
+\Require A fixed heterozygous genotype \(G=(a,b)\), evidence classes \(\{(e_c,n_c)\}\), allele scores \(p_a(e_c)\) and \(p_b(e_c)\), and class background scores \(u_c\).
+\Ensure The posterior median of the RNA fraction from \(a\), its 95\% credible interval, the imbalance probability, the informative-fragment count and depletion calls.
+\State Set \(\eta=0.02\).
+\State Use 400 equally spaced quantification points
+    \(\beta_j=0.0025+j(0.9975-0.0025)/399\), \(j=0,\ldots,399\).
+    Assign equal prior mass to all points.
+\For{each quantification point \(\beta_j\)}
+    \State \(q_c\gets\beta_j p_a(e_c)+(1-\beta_j)p_b(e_c)\) for each class.
+    \State \(\ell_j\gets\sum_c n_c\log[(1-\eta)q_c+\eta u_c]\).
+\EndFor
+\State \(\ell_{\max}\gets\max_j\ell_j\).
+\For{each quantification point \(\beta_j\)}
+    \State \(\widetilde w_j\gets\exp(\ell_j-\ell_{\max})\).
+\EndFor
+\State Normalize the posterior masses \(w_j\gets\widetilde w_j/\sum_k\widetilde w_k\).
+\State Compute the median \(\widehat\beta=Q_{0.50}\) and equal-tailed interval
+    \([Q_{0.025},Q_{0.975}]\) from the weighted grid.
+\State \(P_{\rm imb}\gets\sum_{\beta_j<0.20}w_j+\sum_{\beta_j>0.80}w_j\).
+\State Let \(D_a(e_c)\) and \(D_b(e_c)\) be the class mismatch counts, using \(\infty\) for incompatibility.
+\State \(N_{\rm inf}\gets\sum_c n_c\,\mathbf{1}[D_a(e_c)\ne D_b(e_c)]\).
+\State Call \(a\) depleted if \(Q_{0.975}<0.20\) and call \(b\) depleted if \(Q_{0.025}>0.80\).
+\State \Return \(\widehat\beta\), \([Q_{0.025},Q_{0.975}]\), \(P_{\rm imb}\), \(N_{\rm inf}\) and the depletion calls.
+\end{algorithmic}
+\end{supalgorithmbox}
+
+\clearpage\supheading{fig:S1}{Supplementary Figure S1. Coverage of HLA class I coding exons by cohort.}\medskip\par{\centering\includegraphics[width=.90\linewidth]{figures/Exons.pdf}\par}\medskip{\fontsize{10.5}{13.5}\selectfont (A) Each point represents one donor. Larger markers and bars show the median and interquartile range. We counted each primary alignment once if at least one aligned base overlapped either exon 2 or exon 3. The denominator includes all extracted reads remapped to HLA-A, HLA-B or HLA-C. Reads spanning both exons contribute once. The median percentage of reads overlapping either exon was 2.97\%, 15.33\% and 32.23\% in the three 3$^{\prime}$ cohorts in panel order, 93.87\% in the 5$^{\prime}$ cohort, 42.39\% in GEUVADIS and 59.43\% in MAGE. In the 5$^{\prime}$ cohort, donor medians were 90.4\% for exon 2 and 15.2\% for exon 3. Requiring 20 aligned bases across the two exons gave medians of 2.85\%, 14.56\% and 31.34\% in the three 3$^{\prime}$ cohorts in panel order and 93.54\% in the 5$^{\prime}$ cohort.
+\par\smallskip (B) For each donor, we summed aligned bases in each coding exon divided by the corresponding reference exon length and scaled by 1,000 divided by the number of mapped class I reads. Cells show donor medians on a logarithmic color scale. Untranslated regions are excluded from exon depth.
+\par\smallskip We analyzed all retained UMI-deduplicated single-cell reads and 1,000 randomly sampled HLA read pairs per bulk donor (first replicate), treating mates separately. We realigned reads with BWA-MEM 0.7.17 to spliced IPD-IMGT/HLA 3.46.0 transcripts \scitep{robinson2020ipd} including flanking untranslated regions. For each class I locus we selected 12 common two-field alleles with eligible annotated transcripts, ranked by mean frequency across the five population columns. HLA-E, HLA-F and HLA-G sequences served as decoys. Profiles describe the extracted benchmark reads. Capture protocol, read length and cell source vary across cohorts.\par}
+\clearpage\supheading{fig:S2}{Supplementary Figure S2. Call rate and accuracy at the default caller settings.}\medskip\par{\centering\includegraphics[width=.97\linewidth]{figures/Default_calls.pdf}\par}\medskip{\fontsize{10.5}{13.5}\selectfont Each point summarizes all eligible donor, locus and replicate combinations at the indicated input size. Call rate is the percentage with a reported genotype. Conditional allele accuracy is the number of G-group allele matches divided by twice the number of called loci. Accuracy is undefined when no genotypes are returned. At 10 cells in the 3$^{\prime}$ cohorts, HLApost called 1,999 of 2,010 loci and OptiType called 1,874. Conditional allele accuracies were 77.79\% and 65.18\%, respectively. arcasHLA returned no genotypes at this input size. In the 5$^{\prime}$ cohort, HLApost and OptiType both called all 108 loci at 10 cells and achieved 93.52\% allele accuracy. Donor eligibility varies with cell count.\par}
+\clearpage\supheading{fig:S3}{Supplementary Figure S3. Accuracy as a function of the fraction of retained genotype calls.}\medskip\par{\centering\includegraphics[width=.95\linewidth]{figures/Thresholds.pdf}\par}\medskip{\fontsize{10.5}{13.5}\selectfont We ranked calls separately within each method, protocol and input size and retained all ties at each threshold. HLApost uses the posterior probability of the reported allele pair. OptiType uses the optimization objective for the sample, shared by all three loci. arcasHLA uses the number of reads assigned to the locus. The latter two scores rank support on different scales and have no probability interpretation. The horizontal axis includes all evaluated loci in the denominator, including missing calls. The vertical axis measures G-group allele accuracy among retained calls. Symbols show unfiltered results. Two full-depth MAGE samples lacked archived OptiType objective scores. Their six locus calls contribute to the unfiltered point and remain in the denominator, but cannot be ranked. At low retention, a small number of calls can determine the accuracy. The same analysis at every tested depth is available in the accompanying data.\par}
+\clearpage\supheading{fig:S4}{Supplementary Figure S4. Call rate and conditional accuracy across bulk input sizes.}\medskip\par{\centering\includegraphics[width=.84\linewidth]{figures/Bulk_baselines.pdf}\par}\medskip{\fontsize{10.5}{13.5}\selectfont Points show default calls at 100, 500 and 1,000 read pairs and full input where scored records were available. Lines connect input sizes in that order within a cohort. Points may coincide. Markers below the origin indicate zero calls and undefined conditional accuracy. For methods with partial results, denominators include only evaluated records. Supplementary Table~1 lists donor counts. The evaluated subsets can differ by method and input size.\par}
+\clearpage
+\begingroup
+\fontsize{11}{13}\selectfont
+\setlength{\bibsep}{4pt plus .5pt}
+\renewcommand{\bibsection}{\supheading{refs:start}{Supplementary References}\smallskip}
+\begin{thebibliography}{99}
+\bibitem[Abi-Rached et~al.(2018)]{abirached2018immune}
+Abi-Rached L, Gouret P, Yeh JH \emph{et~al.} \href{https://doi.org/10.1371/journal.pone.0206512}{Immune diversity sheds light on missing variation in worldwide genetic diversity panels.} \emph{PLOS ONE} 2018;13:e0206512.
+
+\bibitem[Boegel et~al.(2012)]{Boegel2012}
+Boegel S, Löwer M, Schäfer M \emph{et~al.} \href{https://doi.org/10.1186/gm403}{HLA typing from RNA-Seq sequence reads.} \emph{Genome Medicine} 2012;4:102.
+
+\bibitem[Broad DepMap(2024)]{DepMap24Q4}
+Broad DepMap. \href{https://doi.org/10.25452/figshare.plus.27993248.v1}{DepMap 24Q4 Public.} \emph{DepMap, Figshare} 2024.
+
+\bibitem[Chelysheva et~al.(2021)]{Chelysheva2021RNA2HLA}
+Chelysheva I, Pollard AJ, O’Connor D. \href{https://doi.org/10.1093/bib/bbab055}{RNA2HLA: HLA-based quality control of RNA-seq datasets.} \emph{Briefings in Bioinformatics} 2021;22:bbab055.
+
+\bibitem[Darby et~al.(2020)]{Darby2020}
+Darby CA, Stubbington MJT, Marks PJ \emph{et~al.} \href{https://doi.org/10.1093/bioinformatics/btaa264}{scHLAcount: allele-specific HLA expression from single-cell gene expression data.} \emph{Bioinformatics} 2020;36:3905--3906.
+
+\bibitem[Efron(1981)]{Efron1981}
+Efron B. \href{https://doi.org/10.2307/3314608}{Nonparametric standard errors and confidence intervals.} \emph{The Canadian Journal of Statistics} 1981;9:139--158.
+
+\bibitem[Filip et~al.(2023)]{Filip2023}
+Filip I, Wang A, Kravets O \emph{et~al.} \href{https://doi.org/10.1186/s13073-023-01154-x}{Pervasiveness of HLA allele-specific expression loss across tumor types.} \emph{Genome Medicine} 2023;15:8.
+
+\bibitem[Ghandi et~al.(2019)]{ghandi2019ccle}
+Ghandi M, Huang FW, Jané-Valbuena J \emph{et~al.} \href{https://doi.org/10.1038/s41586-019-1186-3}{Next-generation characterization of the Cancer Cell Line Encyclopedia.} \emph{Nature} 2019;569:503--508.
+
+\bibitem[Gourraud et~al.(2014)]{gourraud2014hla}
+Gourraud PA, Khankhanian P, Cereb N \emph{et~al.} \href{https://doi.org/10.1371/journal.pone.0097282}{HLA Diversity in the 1000 Genomes Dataset.} \emph{PLoS ONE} 2014;9:e97282.
+
+\bibitem[Holm(1979)]{Holm1979}
+Holm S. \href{https://www.jstor.org/stable/4615733}{A Simple Sequentially Rejective Multiple Test Procedure.} \emph{Scandinavian Journal of Statistics} 1979;6:65--70.
+
+\bibitem[Jones et~al.(2026)]{jones2026trinity}
+Jones AG, Dalapati T, Connelly GG \emph{et~al.} \href{https://doi.org/10.1093/hmg/ddag019}{Transcriptional mechanisms of sex-biased gene expression and their connections to disease-associated variation.} \emph{Human Molecular Genetics} 2026;35:ddag019.
+
+\bibitem[Lappalainen et~al.(2013)]{Lappalainen2013}
+Lappalainen T, Sammeth M, Friedländer MR \emph{et~al.} \href{https://doi.org/10.1038/nature12531}{Transcriptome and genome sequencing uncovers functional variation in humans.} \emph{Nature} 2013;501:506--511.
+
+\bibitem[Minervina et~al.(2022)]{Minervina2022}
+Minervina AA, Pogorelyy MV, Kirk AM \emph{et~al.} \href{https://doi.org/10.1038/s41590-022-01184-4}{SARS-CoV-2 antigen exposure history shapes phenotypes and specificity of memory CD8+ T cells.} \emph{Nature Immunology} 2022;23:781--790.
+
+\bibitem[Morris et~al.(2019)]{Morris2019}
+Morris TP, White IR, Crowther MJ. \href{https://doi.org/10.1002/sim.8086}{Using simulation studies to evaluate statistical methods.} \emph{Statistics in Medicine} 2019;38:2074--2102.
+
+\bibitem[Oetjen et~al.(2018)]{Oetjen2018}
+Oetjen KA, Lindblad KE, Goswami M \emph{et~al.} \href{https://doi.org/10.1172/jci.insight.124928}{Human bone marrow assessment by single-cell RNA sequencing, mass cytometry, and flow cytometry.} \emph{JCI Insight} 2018;3:e124928.
+
+\bibitem[Orenbuch et~al.(2020)]{Orenbuch2020}
+Orenbuch R, Filip I, Comito D \emph{et~al.} \href{https://doi.org/10.1093/bioinformatics/btz474}{arcasHLA: high-resolution HLA typing from RNAseq.} \emph{Bioinformatics} 2020;36:33--40.
+
+\bibitem[Paulson et~al.(2018)]{Paulson2018}
+Paulson KG, Voillet V, McAfee MS \emph{et~al.} \href{https://doi.org/10.1038/s41467-018-06300-3}{Acquired cancer resistance to combination immunotherapy from transcriptional loss of class I HLA.} \emph{Nature Communications} 2018;9:3868.
+
+\bibitem[Riester et~al.(2016)]{Riester2016}
+Riester M, Singh AP, Brannon AR \emph{et~al.} \href{https://doi.org/10.1186/s13029-016-0060-z}{PureCN: copy number calling and SNV classification using targeted short read sequencing.} \emph{Source Code for Biology and Medicine} 2016;11:13.
+
+\bibitem[Robinson et~al.(2020)]{robinson2020ipd}
+Robinson J, Barker DJ, Georgiou X \emph{et~al.} \href{https://doi.org/10.1093/nar/gkz950}{IPD-IMGT/HLA Database.} \emph{Nucleic Acids Research} 2020;48:D948--D955.
+
+\bibitem[Schott et~al.(2022)]{Schott2022}
+Schott BH, Wang L, Zhu X \emph{et~al.} \href{https://doi.org/10.1016/j.xgen.2022.100207}{Single-cell genome-wide association reveals that a nonsynonymous variant in ERAP1 confers increased susceptibility to influenza virus.} \emph{Cell Genomics} 2022;2:100207.
+
+\bibitem[Solomon et~al.(2023)]{Solomon2023}
+Solomon BD, Zheng H, Dillon LW \emph{et~al.} \href{https://doi.org/10.3389/fimmu.2023.1146826}{Prediction of HLA genotypes from single-cell transcriptome data.} \emph{Frontiers in Immunology} 2023;14:1146826.
+
+\bibitem[Taylor et~al.(2024)]{Taylor2024}
+Taylor DJ, Chhetri SB, Tassia MG \emph{et~al.} \href{https://doi.org/10.1038/s41586-024-07708-2}{Sources of gene expression variation in a globally diverse human cohort.} \emph{Nature} 2024;632:122--130.
+
+\bibitem[Warren et~al.(2012)]{Warren2012HLAminer}
+Warren RL, Choe G, Freeman DJ \emph{et~al.} \href{https://doi.org/10.1186/gm396}{Derivation of HLA types from shotgun sequence datasets.} \emph{Genome Medicine} 2012;4:95.
+
+\bibitem[Wilcoxon(1945)]{Wilcoxon1945}
+Wilcoxon F. \href{https://doi.org/10.2307/3001968}{Individual Comparisons by Ranking Methods.} \emph{Biometrics Bulletin} 1945;1:80--83.
+
+\bibitem[Zhang et~al.(2019)]{Zhang2019}
+Zhang X, Li T, Liu F \emph{et~al.} \href{https://doi.org/10.1016/j.molcel.2018.10.020}{Comparative analysis of droplet-based ultra-high-throughput single-cell RNA-seq systems.} \emph{Molecular Cell} 2019;73:130--142.e5.
+\end{thebibliography}
+\label{refs:end}\endgroup
+\end{document}

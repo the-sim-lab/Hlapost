@@ -1,0 +1,17 @@
+{
+  "loci": 89,
+  "median_n": 27785.0,
+  "observed": 0.414,
+  "null_median": 0.49783676423039613,
+  "null_percentiles": [
+    0.49722904140014074,
+    0.4983405126756585
+  ],
+  "matches_at_or_below": 0,
+  "tiers": {
+    "LOH_ABC_confident": 32,
+    "balanced_het_confident": 30,
+    "imbalanced_het_ABC": 30,
+    "other": 1
+  }
+}

@@ -1,0 +1,52 @@
+\supheading{alg:S1}{Supplementary Algorithm S1. Probabilistic HLA genotype inference}
+\medskip
+
+\begin{supalgorithmbox}
+\begin{algorithmic}[1]
+\Require HLA-associated fragments \(R\), common candidate panels \(\{\mathcal A_l\}\), decoy references, the archived population-frequency table and, for bulk RNA-seq, a rare-allele panel.
+\Ensure The reported diploid allele pair or G-group pair and its model-based posterior probability.
+\State Set \(\epsilon_{\rm seq}=0.01\) and \(\eta=0.02\).
+\State Compute each allele's mean frequency across the five population columns.
+\For{each fragment \(r_i\in R\)}
+    \State Find candidate ungapped offsets on both strands using exact 12-mer seeds.
+    \State For bulk reads, require at least \(\min(\text{read length},30)\) bases of reference overlap.
+    \State Compute best mismatch counts, ignoring padded and ambiguous bases. Sum the best mate counts if both are finite and use the one finite count if only one is available.
+    \State Mark missing matches and counts above \(\lceil0.06\ell\rceil\) incompatible, where \(\ell\) is the sequenced length of the scored mate or mates, or the length of the single-end read.
+    \State Retain the fragment at target locus \(l\) only if its best compatible match is strictly better than the best match at every other target or decoy locus.
+\EndFor
+\For{each target locus \(l\in\{\mathrm{HLA\text{-}A},\mathrm{HLA\text{-}B},\mathrm{HLA\text{-}C}\}\)}
+    \State Group fragments with identical candidate-wise counts and incompatibility flags into evidence classes \(\mathcal E_l=\{(e_c,n_c)\}\).
+    \State \(P\gets\) \Call{ScorePanel}{$\mathcal A_l,\mathcal E_l$}.
+    \If{the input is bulk RNA-seq}
+        \State Identify the initial MAP allele pair. Rank rare full-length alleles by net mismatch gain when replacing one allele of that pair.
+        \State Add at most ten candidates with positive net gain and better matches for at least two distinct read pairs. Floor each new candidate's mean frequency at \(10^{-6}\), using \(10^{-6}\) when unlisted.
+        \If{any candidates were added}
+            \State Rebuild the evidence classes for the expanded panel with locus assignments fixed. Set \(P\gets\) \Call{ScorePanel}{$\mathcal A_l,\mathcal E_l$} using the updated panel and classes.
+        \EndIf
+        \State Report the MAP allele pair and its posterior probability.
+    \Else
+        \State Sum allele-pair probabilities by unordered G-group pair, preserving both copies. Report the highest-posterior G-group pair and its probability.
+    \EndIf
+\EndFor
+\Function{ScorePanel}{$\mathcal A,\mathcal E$}
+    \State Floor frequency weights at the smallest positive weight in the locus panel, using \(10^{-6}\) if all are zero, then normalize to obtain \(f_a\).
+    \State Compute \(p_a(e_c)=\epsilon_{\rm seq}^{m_{ca}}/L_a\) for compatible matches and zero otherwise.
+    \State Set \(u_c=\operatorname{mean}_{a\in\mathcal A}p_a(e_c)+\epsilon_{\rm seq}^3/\overline L\), where \(\overline L\) is the mean representative coding length.
+    \For{each unordered pair \(G=(a,b)\)}
+        \State Set \(P(G)=f_a^2\) if \(a=b\) and \(2f_af_b\) otherwise.
+        \If{\(a=b\)}
+            \State \(\ell_{\rm marg}(G)\gets\sum_c n_c\log[(1-\eta)p_a(e_c)+\eta u_c]\).
+        \Else
+            \For{each \(\beta_j\in\{0.20,0.25,\ldots,0.80\}\)}
+                \State \(q_c\gets\beta_jp_a(e_c)+(1-\beta_j)p_b(e_c)\) for each class.
+                \State \(\ell(G,\beta_j)\gets\sum_c n_c\log[(1-\eta)q_c+\eta u_c]\).
+            \EndFor
+            \State Normalize the typing-grid weights \(w_j\propto[\beta_j(1-\beta_j)]^2\).
+            \State \(\ell_{\rm marg}(G)\gets\operatorname{logsumexp}_j[\log w_j+\ell(G,\beta_j)]\).
+        \EndIf
+        \State \(s(G)\gets\ell_{\rm marg}(G)+\log P(G)\).
+    \EndFor
+    \State \Return \(P(G\mid R)=\exp[s(G)-\operatorname{logsumexp}_{g}s(g)]\) for all candidate pairs.
+\EndFunction
+\end{algorithmic}
+\end{supalgorithmbox}

@@ -1,0 +1,106 @@
+region	tumor_ref_count	tumor_alt_count
+HLA-A	5	10
+HLA-A	5	99
+HLA-A	8	6
+HLA-A	9	12
+HLA-A	11	149
+HLA-A	13	2
+HLA-A	15	6
+HLA-A	16	150
+HLA-A	18	11
+HLA-A	28	9
+HLA-A	48	101
+HLA-B	0	11
+HLA-B	9	50
+HLA-B	11	0
+HLA-B	11	839
+HLA-B	14	141
+HLA-B	15	6
+HLA-B	20	1
+HLA-B	25	4
+HLA-B	28	49
+HLA-B	36	364
+HLA-B	36	970
+HLA-B	45	6
+HLA-B	49	678
+HLA-B	64	3
+HLA-B	110	11
+HLA-B	220	14
+HLA-B	248	6
+HLA-B	266	22
+HLA-B	280	18
+HLA-B	283	16
+HLA-C	2	2392
+HLA-C	9	13
+HLA-C	13	65
+HLA-C	14	2
+HLA-C	14	73
+HLA-C	15	52
+HLA-C	23	157
+HLA-C	44	1
+HLA-C	48	342
+HLA-C	55	1169
+HLA-C	57	1095
+HLA-C	79	10
+HLA-C	160	20
+HLA-C	245	536
+HLA-C	451	4058
+HLA-C	2023	60
+nearby non-HLA	0	29
+nearby non-HLA	4	12
+nearby non-HLA	5	11
+nearby non-HLA	7	9
+nearby non-HLA	8	5
+nearby non-HLA	8	6
+nearby non-HLA	8	18
+nearby non-HLA	9	3
+nearby non-HLA	10	16
+nearby non-HLA	10	37
+nearby non-HLA	11	17
+nearby non-HLA	12	9
+nearby non-HLA	12	9
+nearby non-HLA	15	15
+nearby non-HLA	15	19
+nearby non-HLA	18	0
+nearby non-HLA	23	34
+nearby non-HLA	23	49
+nearby non-HLA	25	25
+nearby non-HLA	26	33
+nearby non-HLA	28	32
+nearby non-HLA	30	50
+nearby non-HLA	32	0
+nearby non-HLA	32	19
+nearby non-HLA	35	17
+nearby non-HLA	37	59
+nearby non-HLA	41	15
+nearby non-HLA	42	16
+nearby non-HLA	42	56
+nearby non-HLA	44	37
+nearby non-HLA	46	32
+nearby non-HLA	51	0
+nearby non-HLA	56	62
+nearby non-HLA	60	93
+nearby non-HLA	69	39
+nearby non-HLA	77	71
+nearby non-HLA	93	0
+nearby non-HLA	94	104
+nearby non-HLA	102	121
+nearby non-HLA	128	131
+nearby non-HLA	131	180
+nearby non-HLA	132	178
+nearby non-HLA	177	214
+nearby non-HLA	184	111
+nearby non-HLA	251	231
+nearby non-HLA	337	264
+nearby non-HLA	362	179
+nearby non-HLA	363	148
+nearby non-HLA	363	149
+nearby non-HLA	482	250
+nearby non-HLA	538	557
+nearby non-HLA	547	371
+nearby non-HLA	766	392
+nearby non-HLA	953	470
+nearby non-HLA	1231	1799
+nearby non-HLA	1653	951
+nearby non-HLA	8769	11719
+nearby non-HLA	26263	39279

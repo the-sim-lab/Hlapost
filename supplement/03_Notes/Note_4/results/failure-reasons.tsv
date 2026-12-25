@@ -1,0 +1,6 @@
+dataset	depth	tool	exit	reason	n
+GSE120221	c10	optitype	1	OptiType: length mismatch in empty alignment table	20
+GSE120221	c100	optitype	1	OptiType: length mismatch in empty alignment table	1
+GSE120221	c20	optitype	1	Error thrown for Constraint 'c[1]'	1
+GSE120221	c20	optitype	1	OptiType: length mismatch in empty alignment table	7
+GSE120221	c50	optitype	1	OptiType: length mismatch in empty alignment table	3

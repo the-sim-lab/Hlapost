@@ -1,0 +1,4 @@
+dna_minor_fraction,expected_beta,n_loci,beta_median,beta_q1,beta_q3
+1/4,0.25,14,0.282,0.236,0.323
+1/3,0.333,75,0.347,0.283,0.436
+1/2,0.5,89,0.414,0.364,0.441

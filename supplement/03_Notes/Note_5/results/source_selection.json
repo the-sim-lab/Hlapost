@@ -1,0 +1,36 @@
+{
+  "A": {
+    "sample_loci": 267,
+    "reference_possible_homozygotes": 38,
+    "passed_qc": 37,
+    "unambiguous_reference_homozygotes": 3,
+    "different_homozygote": 1,
+    "original_pairs": 14,
+    "source_donor_records": 28,
+    "sources_reproduced_qc": 28,
+    "remaining_qc_passed": 9
+  },
+  "B": {
+    "sample_loci": 267,
+    "reference_possible_homozygotes": 16,
+    "passed_qc": 8,
+    "unambiguous_reference_homozygotes": 5,
+    "different_homozygote": 4,
+    "heterozygote": 4,
+    "original_pairs": 4,
+    "source_donor_records": 8,
+    "sources_reproduced_qc": 8,
+    "remaining_qc_passed": 0
+  },
+  "C": {
+    "sample_loci": 267,
+    "reference_possible_homozygotes": 27,
+    "passed_qc": 25,
+    "unambiguous_reference_homozygotes": 17,
+    "heterozygote": 2,
+    "original_pairs": 12,
+    "source_donor_records": 24,
+    "sources_reproduced_qc": 24,
+    "remaining_qc_passed": 1
+  }
+}

@@ -1,0 +1,29 @@
+\supheading{alg:S2}{Supplementary Algorithm S2. Posterior estimation of the allelic RNA fraction}
+\medskip
+
+\begin{supalgorithmbox}
+\begin{algorithmic}[1]
+\Require A fixed heterozygous genotype \(G=(a,b)\), evidence classes \(\{(e_c,n_c)\}\), allele scores \(p_a(e_c)\) and \(p_b(e_c)\), and class background scores \(u_c\).
+\Ensure The posterior median of the RNA fraction from \(a\), its 95\% credible interval, the imbalance probability, the informative-fragment count and depletion calls.
+\State Set \(\eta=0.02\).
+\State Use 400 equally spaced quantification points
+    \(\beta_j=0.0025+j(0.9975-0.0025)/399\), \(j=0,\ldots,399\).
+    Assign equal prior mass to all points.
+\For{each quantification point \(\beta_j\)}
+    \State \(q_c\gets\beta_j p_a(e_c)+(1-\beta_j)p_b(e_c)\) for each class.
+    \State \(\ell_j\gets\sum_c n_c\log[(1-\eta)q_c+\eta u_c]\).
+\EndFor
+\State \(\ell_{\max}\gets\max_j\ell_j\).
+\For{each quantification point \(\beta_j\)}
+    \State \(\widetilde w_j\gets\exp(\ell_j-\ell_{\max})\).
+\EndFor
+\State Normalize the posterior masses \(w_j\gets\widetilde w_j/\sum_k\widetilde w_k\).
+\State Compute the median \(\widehat\beta=Q_{0.50}\) and equal-tailed interval
+    \([Q_{0.025},Q_{0.975}]\) from the weighted grid.
+\State \(P_{\rm imb}\gets\sum_{\beta_j<0.20}w_j+\sum_{\beta_j>0.80}w_j\).
+\State Let \(D_a(e_c)\) and \(D_b(e_c)\) be the class mismatch counts, using \(\infty\) for incompatibility.
+\State \(N_{\rm inf}\gets\sum_c n_c\,\mathbf{1}[D_a(e_c)\ne D_b(e_c)]\).
+\State Call \(a\) depleted if \(Q_{0.975}<0.20\) and call \(b\) depleted if \(Q_{0.025}>0.80\).
+\State \Return \(\widehat\beta\), \([Q_{0.025},Q_{0.975}]\), \(P_{\rm imb}\), \(N_{\rm inf}\) and the depletion calls.
+\end{algorithmic}
+\end{supalgorithmbox}

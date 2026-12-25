@@ -1,0 +1,5 @@
+region	eligible_sites	extreme_sites
+HLA-A	11	3
+HLA-B	20	15
+HLA-C	16	5
+nearby non-HLA	58	5

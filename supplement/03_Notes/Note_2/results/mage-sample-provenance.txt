@@ -1,0 +1,2 @@
+NA11919	SRR37907958	330980 paired HLA fragments. All R1 and R2 FASTQ identifiers carry this run accession. HG00237 is absent from the 196-donor benchmark manifest.
+MAGE correction: https://github.com/mccoy-lab/MAGE#readme

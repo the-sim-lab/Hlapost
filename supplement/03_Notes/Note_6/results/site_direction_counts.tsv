@@ -1,0 +1,4 @@
+locus	lower_first_allele_fraction_in_tumour	informative_sites	two_sided_sign_test_p
+HLA-A	18	32	0.5966148958541453
+HLA-B	35	35	5.820766091346741e-11
+HLA-C	24	25	1.5497207641601562e-06

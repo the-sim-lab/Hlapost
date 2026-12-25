@@ -1,0 +1,280 @@
+tier	locus	dna_total	dna_minor	dna_minor_frac	het	beta_minor	inf
+LOH_ABC_confident	A	1.0	0.0	0.0	False		
+LOH_ABC_confident	A	1.0	0.0	0.0	False		
+LOH_ABC_confident	A	1.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	False		
+LOH_ABC_confident	A	2.0	0.0	0.0	True	0.08229949874686718	918
+LOH_ABC_confident	A	2.0	0.0	0.0	True	0.11721177944862149	8389
+LOH_ABC_confident	A	3.0	0.0	0.0	False		
+LOH_ABC_confident	A	3.0	0.0	0.0	False		
+LOH_ABC_confident	A	3.0	0.0	0.0	False		
+LOH_ABC_confident	A	3.0	0.0	0.0	False		
+LOH_ABC_confident	A	3.0	0.0	0.0	False		
+LOH_ABC_confident	A	3.0	0.0	0.0	True	0.17207393483709266	3456
+LOH_ABC_confident	A	4.0	0.0	0.0	False		
+LOH_ABC_confident	A	4.0	0.0	0.0	False		
+LOH_ABC_confident	A	4.0	0.0	0.0	False		
+LOH_ABC_confident	A	4.0	0.0	0.0	False		
+LOH_ABC_confident	A	4.0	0.0	0.0	True	0.18204887218045107	1086
+LOH_ABC_confident	A	5.0	0.0	0.0	False		
+LOH_ABC_confident	B	1.0	0.0	0.0	False		
+LOH_ABC_confident	B	1.0	0.0	0.0	False		
+LOH_ABC_confident	B	1.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	False		
+LOH_ABC_confident	B	2.0	0.0	0.0	True	0.09227443609022558	424
+LOH_ABC_confident	B	3.0	0.0	0.0	False		
+LOH_ABC_confident	B	3.0	0.0	0.0	False		
+LOH_ABC_confident	B	3.0	0.0	0.0	False		
+LOH_ABC_confident	B	3.0	0.0	0.0	False		
+LOH_ABC_confident	B	3.0	0.0	0.0	False		
+LOH_ABC_confident	B	3.0	0.0	0.0	False		
+LOH_ABC_confident	B	3.0	0.0	0.0	False		
+LOH_ABC_confident	B	4.0	0.0	0.0	False		
+LOH_ABC_confident	B	4.0	0.0	0.0	False		
+LOH_ABC_confident	B	4.0	0.0	0.0	False		
+LOH_ABC_confident	B	4.0	0.0	0.0	False		
+LOH_ABC_confident	B	4.0	0.0	0.0	False		
+LOH_ABC_confident	B	5.0	0.0	0.0	False		
+LOH_ABC_confident	C	1.0	0.0	0.0	False		
+LOH_ABC_confident	C	1.0	0.0	0.0	False		
+LOH_ABC_confident	C	1.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	False		
+LOH_ABC_confident	C	2.0	0.0	0.0	True	0.3192042606516291	4192
+LOH_ABC_confident	C	3.0	0.0	0.0	False		
+LOH_ABC_confident	C	3.0	0.0	0.0	False		
+LOH_ABC_confident	C	3.0	0.0	0.0	False		
+LOH_ABC_confident	C	3.0	0.0	0.0	False		
+LOH_ABC_confident	C	3.0	0.0	0.0	False		
+LOH_ABC_confident	C	3.0	0.0	0.0	False		
+LOH_ABC_confident	C	3.0	0.0	0.0	False		
+LOH_ABC_confident	C	4.0	0.0	0.0	False		
+LOH_ABC_confident	C	4.0	0.0	0.0	False		
+LOH_ABC_confident	C	4.0	0.0	0.0	False		
+LOH_ABC_confident	C	4.0	0.0	0.0	False		
+LOH_ABC_confident	C	4.0	0.0	0.0	False		
+LOH_ABC_confident	C	5.0	0.0	0.0	False		
+balanced_het_confident	A	2.0	1.0	0.5	False		
+balanced_het_confident	A	2.0	1.0	0.5	True	0.2568609022556391	10701
+balanced_het_confident	A	2.0	1.0	0.5	True	0.26683583959899754	504
+balanced_het_confident	A	2.0	1.0	0.5	True	0.27431704260651624	44931
+balanced_het_confident	A	2.0	1.0	0.5	True	0.2942669172932331	54468
+balanced_het_confident	A	2.0	1.0	0.5	True	0.33167293233082706	98106
+balanced_het_confident	A	2.0	1.0	0.5	True	0.3416478696741855	34147
+balanced_het_confident	A	2.0	1.0	0.5	True	0.3516228070175439	10475
+balanced_het_confident	A	2.0	1.0	0.5	True	0.3665852130325814	48822
+balanced_het_confident	A	2.0	1.0	0.5	True	0.37406641604010027	40191
+balanced_het_confident	A	2.0	1.0	0.5	True	0.37406641604010027	48712
+balanced_het_confident	A	2.0	1.0	0.5	True	0.3890288220551379	39972
+balanced_het_confident	A	2.0	1.0	0.5	True	0.3915225563909775	6701
+balanced_het_confident	A	2.0	1.0	0.5	True	0.4039912280701754	160480
+balanced_het_confident	A	2.0	1.0	0.5	True	0.418953634085213	18774
+balanced_het_confident	A	2.0	1.0	0.5	True	0.42892857142857144	42152
+balanced_het_confident	A	2.0	1.0	0.5	True	0.43391604010025064	14161
+balanced_het_confident	A	2.0	1.0	0.5	True	0.43391604010025064	27785
+balanced_het_confident	A	2.0	1.0	0.5	True	0.43890350877192985	39669
+balanced_het_confident	A	2.0	1.0	0.5	True	0.4738157894736842	41459
+balanced_het_confident	A	2.0	1.0	0.5	True	0.4987531328320802	6049
+balanced_het_confident	A	4.0	2.0	0.5	True	0.2443922305764411	31120
+balanced_het_confident	A	4.0	2.0	0.5	True	0.28927944862155386	260709
+balanced_het_confident	A	4.0	2.0	0.5	True	0.3840413533834587	25800
+balanced_het_confident	A	4.0	2.0	0.5	True	0.3965100250626567	37222
+balanced_het_confident	A	4.0	2.0	0.5	True	0.4189536340852131	64949
+balanced_het_confident	A	4.0	2.0	0.5	True	0.4264348370927319	129368
+balanced_het_confident	A	4.0	2.0	0.5	True	0.468828320802005	94036
+balanced_het_confident	A	4.0	2.0	0.5	True	0.47132205513784464	16317
+balanced_het_confident	A	6.0	3.0	0.5	True	0.3441416040100251	44381
+balanced_het_confident	B	2.0	1.0	0.5	True	0.10224937343358398	5960
+balanced_het_confident	B	2.0	1.0	0.5	True	0.2543671679197995	426
+balanced_het_confident	B	2.0	1.0	0.5	True	0.2593546365914787	431
+balanced_het_confident	B	2.0	1.0	0.5	True	0.3516228070175439	11960
+balanced_het_confident	B	2.0	1.0	0.5	True	0.3640914786967419	1375
+balanced_het_confident	B	2.0	1.0	0.5	True	0.3815476190476191	1247
+balanced_het_confident	B	2.0	1.0	0.5	True	0.38653508771929823	28578
+balanced_het_confident	B	2.0	1.0	0.5	True	0.41147243107769427	541
+balanced_het_confident	B	2.0	1.0	0.5	True	0.4139661654135338	28703
+balanced_het_confident	B	2.0	1.0	0.5	True	0.41396616541353387	19676
+balanced_het_confident	B	2.0	1.0	0.5	True	0.41396616541353387	9991
+balanced_het_confident	B	2.0	1.0	0.5	True	0.4264348370927318	58311
+balanced_het_confident	B	2.0	1.0	0.5	True	0.4364097744360902	52431
+balanced_het_confident	B	2.0	1.0	0.5	True	0.4413972431077694	9775
+balanced_het_confident	B	2.0	1.0	0.5	True	0.44139724310776945	8595
+balanced_het_confident	B	2.0	1.0	0.5	True	0.44389097744360906	27262
+balanced_het_confident	B	2.0	1.0	0.5	True	0.4563596491228071	10875
+balanced_het_confident	B	2.0	1.0	0.5	True	0.4788032581453634	21772
+balanced_het_confident	B	2.0	1.0	0.5	True	0.47880325814536345	128585
+balanced_het_confident	B	2.0	1.0	0.5	True	0.47880325814536345	180271
+balanced_het_confident	B	2.0	1.0	0.5	True	0.48877819548872187	515
+balanced_het_confident	B	4.0	2.0	0.5	True	0.2967606516290727	207248
+balanced_het_confident	B	4.0	2.0	0.5	True	0.3192042606516291	18684
+balanced_het_confident	B	4.0	2.0	0.5	True	0.3366604010025063	3679
+balanced_het_confident	B	4.0	2.0	0.5	True	0.3790538847117795	948
+balanced_het_confident	B	4.0	2.0	0.5	True	0.3965100250626567	39069
+balanced_het_confident	B	4.0	2.0	0.5	True	0.44389097744360906	41417
+balanced_het_confident	B	4.0	2.0	0.5	True	0.46882832080200504	76410
+balanced_het_confident	B	4.0	2.0	0.5	True	0.49127192982456147	156381
+balanced_het_confident	B	6.0	3.0	0.5	True	0.3790538847117795	45714
+balanced_het_confident	C	2.0	1.0	0.5	True	0.3216979949874687	36581
+balanced_het_confident	C	2.0	1.0	0.5	True	0.3516228070175439	2361
+balanced_het_confident	C	2.0	1.0	0.5	True	0.3715726817042606	11014
+balanced_het_confident	C	2.0	1.0	0.5	True	0.3765601503759399	45736
+balanced_het_confident	C	2.0	1.0	0.5	True	0.3790538847117795	33970
+balanced_het_confident	C	2.0	1.0	0.5	True	0.3790538847117795	4642
+balanced_het_confident	C	2.0	1.0	0.5	True	0.40149749373433585	108753
+balanced_het_confident	C	2.0	1.0	0.5	True	0.40897869674185466	44556
+balanced_het_confident	C	2.0	1.0	0.5	True	0.4139661654135338	6501
+balanced_het_confident	C	2.0	1.0	0.5	True	0.43391604010025064	6167
+balanced_het_confident	C	2.0	1.0	0.5	True	0.44139724310776945	4051
+balanced_het_confident	C	2.0	1.0	0.5	True	0.44139724310776945	8611
+balanced_het_confident	C	2.0	1.0	0.5	True	0.4463847117794486	16906
+balanced_het_confident	C	2.0	1.0	0.5	True	0.456359649122807	29417
+balanced_het_confident	C	2.0	1.0	0.5	True	0.4588533834586467	74060
+balanced_het_confident	C	2.0	1.0	0.5	True	0.46134711779448623	12754
+balanced_het_confident	C	2.0	1.0	0.5	True	0.4613471177944863	8035
+balanced_het_confident	C	2.0	1.0	0.5	True	0.47630952380952385	27125
+balanced_het_confident	C	2.0	1.0	0.5	True	0.493765664160401	8836
+balanced_het_confident	C	2.0	1.0	0.5	True	0.4987531328320802	33407
+balanced_het_confident	C	2.0	1.0	0.5	True	0.4987531328320802	3765
+balanced_het_confident	C	4.0	2.0	0.5	True	0.29925438596491233	39825
+balanced_het_confident	C	4.0	2.0	0.5	True	0.30424185463659154	19019
+balanced_het_confident	C	4.0	2.0	0.5	True	0.3566102756892231	114689
+balanced_het_confident	C	4.0	2.0	0.5	True	0.40149749373433585	151722
+balanced_het_confident	C	4.0	2.0	0.5	True	0.4214473684210527	17161
+balanced_het_confident	C	4.0	2.0	0.5	True	0.4264348370927319	9494
+balanced_het_confident	C	4.0	2.0	0.5	True	0.43640977443609025	32505
+balanced_het_confident	C	4.0	2.0	0.5	True	0.43640977443609025	6525
+balanced_het_confident	C	6.0	3.0	0.5	True	0.44139724310776945	40335
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	False		
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.14464285714285707	19494
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.14464285714285716	9677
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.17955513784461155	73676
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.22942982456140348	28686
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.27182330827067674	46064
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.2768107769423559	47219
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.2817982456140351	21477
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.2817982456140351	21874
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.2817982456140351	9999
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.2917731829573935	42794
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.3316729323308271	4871
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.3416478696741855	76982
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.3516228070175439	114996
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.3566102756892231	49150
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.3965100250626567	12356
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.40648496240601506	58507
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.43391604010025064	19704
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.44389097744360906	26494
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.4588533834586467	20778
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.46882832080200504	34245
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.46882832080200504	7641
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.4738157894736842	78031
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.47630952380952385	42104
+imbalanced_het_ABC	A	3.0	1.0	0.3333333333333333	True	0.47630952380952385	9540
+imbalanced_het_ABC	A	4.0	1.0	0.25	True	0.21446741854636586	8237
+imbalanced_het_ABC	A	4.0	1.0	0.25	True	0.2543671679197995	67212
+imbalanced_het_ABC	A	4.0	1.0	0.25	True	0.2917731829573935	27012
+imbalanced_het_ABC	A	4.0	1.0	0.25	True	0.3241917293233083	24306
+imbalanced_het_ABC	A	6.0	2.0	0.3333333333333333	True	0.4538659147869675	61141
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.18703634085213028	9269
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.20947994987468674	3112
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.2543671679197995	67033
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.2593546365914787	1319
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.2842919799498747	25624
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.28927944862155386	51235
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.2917731829573935	1430
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.29426691729323307	14355
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.2967606516290726	10767
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.33666040100250627	2919
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.3366604010025063	31932
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.35411654135338344	7706
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.381547619047619	3001
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.39152255639097744	6545
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.40149749373433585	116695
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.4014974937343359	35594
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.4214473684210527	99477
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.43890350877192985	656
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.44139724310776945	3901
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.45137218045112787	29483
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.4563596491228071	44347
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.47880325814536345	69346
+imbalanced_het_ABC	B	3.0	1.0	0.3333333333333333	True	0.493765664160401	2019
+imbalanced_het_ABC	B	4.0	1.0	0.25	True	0.12219924812030077	4225
+imbalanced_het_ABC	B	4.0	1.0	0.25	True	0.23192355889724314	2489
+imbalanced_het_ABC	B	4.0	1.0	0.25	True	0.24189849624060145	82051
+imbalanced_het_ABC	B	4.0	1.0	0.25	True	0.3017481203007518	5529
+imbalanced_het_ABC	B	4.0	1.0	0.25	True	0.3541165413533835	10282
+imbalanced_het_ABC	B	6.0	2.0	0.3333333333333333	True	0.40399122807017546	6640
+imbalanced_het_ABC	B	6.0	2.0	0.3333333333333333	True	0.4987531328320802	34057
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.13466791979949877	12149
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.17207393483709274	17286
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.17456766917293234	42318
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.2593546365914787	37400
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.26683583959899754	9082
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.2817982456140351	28330
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.2867857142857143	66222
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.28927944862155386	38641
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.3017481203007518	14501
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.3167105263157895	75831
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.3241917293233083	5914
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.33167293233082706	5755
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.3366604010025063	50518
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.3416478696741855	82270
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.3466353383458647	3718
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.3690789473684211	50328
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.38653508771929823	7623
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.394016290726817	15568
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.418953634085213	4726
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.4214473684210527	18214
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.4538659147869675	12680
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.49127192982456147	6953
+imbalanced_het_ABC	C	3.0	1.0	0.3333333333333333	True	0.4937656641604011	26541
+imbalanced_het_ABC	C	4.0	1.0	0.25	True	0.23441729323308272	10602
+imbalanced_het_ABC	C	4.0	1.0	0.25	True	0.27182330827067674	7745
+imbalanced_het_ABC	C	4.0	1.0	0.25	True	0.3192042606516291	58581
+imbalanced_het_ABC	C	4.0	1.0	0.25	True	0.3665852130325814	3394
+imbalanced_het_ABC	C	4.0	1.0	0.25	True	0.48379072681704266	23662
+imbalanced_het_ABC	C	6.0	2.0	0.3333333333333333	True	0.37406641604010027	16420
+imbalanced_het_ABC	C	6.0	2.0	0.3333333333333333	True	0.4887781954887218	57915
+other	A	5.0	0.0	0.0	False		
+other	B	5.0	0.0	0.0	False		
+other	C	5.0	0.0	0.0	False		

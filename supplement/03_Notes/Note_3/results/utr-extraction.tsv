@@ -1,0 +1,5 @@
+library	reference	extracted_read_count	author_labelled_barcodes	HLA_positive_labelled_barcodes	barcode_umi_keys
+GSE205796_U1	CDS	556374	10537	10091	203178
+GSE205796_U1	CDS+3′ UTR	3950587	10537	10475	1637989
+GSE205796_U2	CDS	502633	9592	9164	235133
+GSE205796_U2	CDS+3′ UTR	3671042	9592	9509	1891971

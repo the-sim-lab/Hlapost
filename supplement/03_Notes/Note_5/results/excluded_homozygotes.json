@@ -1,0 +1,122 @@
+[
+  {
+    "locus": "B",
+    "condition": 200,
+    "target": 0.02,
+    "expected": 0.018193455354310224,
+    "known_beta": 0.017462406015037596,
+    "covered": true,
+    "exact_de_novo": false,
+    "called_het": false
+  },
+  {
+    "locus": "B",
+    "condition": 200,
+    "target": 0.5,
+    "expected": 0.4988970994225803,
+    "known_beta": 0.17207393483709274,
+    "covered": false,
+    "exact_de_novo": true,
+    "called_het": true
+  },
+  {
+    "locus": "B",
+    "condition": 1000,
+    "target": 0.02,
+    "expected": 0.01940215881258774,
+    "known_beta": 0.009981203007518797,
+    "covered": true,
+    "exact_de_novo": false,
+    "called_het": false
+  },
+  {
+    "locus": "B",
+    "condition": 1000,
+    "target": 0.5,
+    "expected": 0.49990699599872984,
+    "known_beta": 0.2817982456140351,
+    "covered": false,
+    "exact_de_novo": true,
+    "called_het": true
+  },
+  {
+    "locus": "C",
+    "condition": 200,
+    "target": 0.02,
+    "expected": 0.0199609160573061,
+    "known_beta": 0.04988095238095239,
+    "covered": true,
+    "exact_de_novo": false,
+    "called_het": false
+  },
+  {
+    "locus": "C",
+    "condition": 200,
+    "target": 0.5,
+    "expected": 0.5021562603841552,
+    "known_beta": 0.4962593984962407,
+    "covered": true,
+    "exact_de_novo": true,
+    "called_het": true
+  },
+  {
+    "locus": "C",
+    "condition": 1000,
+    "target": 0.02,
+    "expected": 0.0199609160573061,
+    "known_beta": 0.022449874686716793,
+    "covered": true,
+    "exact_de_novo": false,
+    "called_het": false
+  },
+  {
+    "locus": "C",
+    "condition": 1000,
+    "target": 0.5,
+    "expected": 0.5000658294787513,
+    "known_beta": 0.5087280701754386,
+    "covered": true,
+    "exact_de_novo": true,
+    "called_het": true
+  },
+  {
+    "locus": "C",
+    "condition": 200,
+    "target": 0.02,
+    "expected": 0.02006839370839073,
+    "known_beta": 0.019956140350877193,
+    "covered": true,
+    "exact_de_novo": false,
+    "called_het": false
+  },
+  {
+    "locus": "C",
+    "condition": 200,
+    "target": 0.5,
+    "expected": 0.5008709100005443,
+    "known_beta": 0.46633458646616543,
+    "covered": true,
+    "exact_de_novo": false,
+    "called_het": true
+  },
+  {
+    "locus": "C",
+    "condition": 1000,
+    "target": 0.02,
+    "expected": 0.020068393708390732,
+    "known_beta": 0.004993734335839599,
+    "covered": true,
+    "exact_de_novo": false,
+    "called_het": false
+  },
+  {
+    "locus": "C",
+    "condition": 1000,
+    "target": 0.5,
+    "expected": 0.4998709095508397,
+    "known_beta": 0.4214473684210527,
+    "covered": true,
+    "exact_de_novo": false,
+    "called_het": true
+  }
+]

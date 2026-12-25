@@ -1,0 +1,121 @@
+dataset	depth	tool	attempted	success
+GEUVADIS 267	100	arcashla	534	534
+GEUVADIS 267	100	hlapost	534	534
+GEUVADIS 267	100	optitype	534	534
+GEUVADIS 267	1000	arcashla	534	534
+GEUVADIS 267	1000	hlapost	534	534
+GEUVADIS 267	1000	optitype	534	534
+GEUVADIS 267	200	arcashla	534	534
+GEUVADIS 267	200	hlapost	534	534
+GEUVADIS 267	200	optitype	534	534
+GEUVADIS 267	2000	arcashla	534	534
+GEUVADIS 267	2000	hlapost	534	534
+GEUVADIS 267	2000	optitype	534	534
+GEUVADIS 267	20000	arcashla	534	534
+GEUVADIS 267	20000	hlapost	534	534
+GEUVADIS 267	20000	optitype	534	534
+GEUVADIS 267	500	arcashla	534	534
+GEUVADIS 267	500	hlapost	534	534
+GEUVADIS 267	500	optitype	534	534
+GEUVADIS 267	5000	arcashla	534	534
+GEUVADIS 267	5000	hlapost	534	534
+GEUVADIS 267	5000	optitype	534	534
+GEUVADIS 267	full	arcashla	267	267
+GEUVADIS 267	full	hlapost	267	267
+GEUVADIS 267	full	optitype	267	267
+GSE120221	all	arcashla	19	19
+GSE120221	all	hlapost	19	19
+GSE120221	all	optitype	19	19
+GSE120221	c10	arcashla	38	38
+GSE120221	c10	hlapost	38	38
+GSE120221	c10	optitype	38	18
+GSE120221	c100	arcashla	38	38
+GSE120221	c100	hlapost	38	38
+GSE120221	c100	optitype	38	37
+GSE120221	c20	arcashla	38	38
+GSE120221	c20	hlapost	38	38
+GSE120221	c20	optitype	38	30
+GSE120221	c200	arcashla	38	38
+GSE120221	c200	hlapost	38	38
+GSE120221	c200	optitype	38	38
+GSE120221	c50	arcashla	38	38
+GSE120221	c50	hlapost	38	38
+GSE120221	c50	optitype	38	35
+GSE205796	all	arcashla	48	48
+GSE205796	all	hlapost	48	48
+GSE205796	all	optitype	48	48
+GSE205796	c10	arcashla	96	96
+GSE205796	c10	hlapost	96	96
+GSE205796	c10	optitype	96	96
+GSE205796	c100	arcashla	96	96
+GSE205796	c100	hlapost	96	96
+GSE205796	c100	optitype	96	96
+GSE205796	c20	arcashla	96	96
+GSE205796	c20	hlapost	96	96
+GSE205796	c20	optitype	96	96
+GSE205796	c200	arcashla	94	94
+GSE205796	c200	hlapost	94	94
+GSE205796	c200	optitype	94	94
+GSE205796	c50	arcashla	96	96
+GSE205796	c50	hlapost	96	96
+GSE205796	c50	optitype	96	96
+GSE324622	all	arcashla	268	268
+GSE324622	all	hlapost	268	268
+GSE324622	all	optitype	268	268
+GSE324622	c10	arcashla	536	536
+GSE324622	c10	hlapost	536	536
+GSE324622	c10	optitype	536	536
+GSE324622	c100	arcashla	270	270
+GSE324622	c100	hlapost	270	270
+GSE324622	c100	optitype	270	270
+GSE324622	c20	arcashla	528	528
+GSE324622	c20	hlapost	528	528
+GSE324622	c20	optitype	528	528
+GSE324622	c200	arcashla	62	62
+GSE324622	c200	hlapost	62	62
+GSE324622	c200	optitype	62	62
+GSE324622	c50	arcashla	470	470
+GSE324622	c50	hlapost	470	470
+GSE324622	c50	optitype	470	470
+MAGE 196	100	arcashla	392	392
+MAGE 196	100	hlapost	392	392
+MAGE 196	100	optitype	392	392
+MAGE 196	1000	arcashla	392	392
+MAGE 196	1000	hlapost	392	392
+MAGE 196	1000	optitype	392	392
+MAGE 196	200	arcashla	392	392
+MAGE 196	200	hlapost	392	392
+MAGE 196	200	optitype	392	392
+MAGE 196	2000	arcashla	392	392
+MAGE 196	2000	hlapost	392	392
+MAGE 196	2000	optitype	392	392
+MAGE 196	20000	arcashla	392	392
+MAGE 196	20000	hlapost	392	392
+MAGE 196	20000	optitype	392	392
+MAGE 196	500	arcashla	392	392
+MAGE 196	500	hlapost	392	392
+MAGE 196	500	optitype	392	392
+MAGE 196	5000	arcashla	392	392
+MAGE 196	5000	hlapost	392	392
+MAGE 196	5000	optitype	392	392
+MAGE 196	full	arcashla	196	196
+MAGE 196	full	hlapost	196	196
+MAGE 196	full	optitype	196	196
+Minervina	all	arcashla	19	19
+Minervina	all	hlapost	19	19
+Minervina	all	optitype	19	19
+Minervina	c10	arcashla	36	36
+Minervina	c10	hlapost	36	36
+Minervina	c10	optitype	36	36
+Minervina	c100	arcashla	26	26
+Minervina	c100	hlapost	26	26
+Minervina	c100	optitype	26	26
+Minervina	c20	arcashla	36	36
+Minervina	c20	hlapost	36	36
+Minervina	c20	optitype	36	36
+Minervina	c200	arcashla	20	20
+Minervina	c200	hlapost	20	20
+Minervina	c200	optitype	20	20
+Minervina	c50	arcashla	36	36
+Minervina	c50	hlapost	36	36
+Minervina	c50	optitype	36	36

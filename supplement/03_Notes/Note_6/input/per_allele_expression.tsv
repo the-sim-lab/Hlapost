@@ -1,0 +1,19 @@
+group	locus	allele	umi
+PBMC (immune)	A	A*02:01	7.037178783336212
+PBMC (immune)	A	A*03:01	5.178896373239989
+PBMC (immune)	B	B*35:01	12.037243686591218
+PBMC (immune)	B	B*44:02	14.928831469984983
+PBMC (immune)	C	C*04:01	12.12809985667893
+PBMC (immune)	C	C*05:01	13.201927979090035
+tumour-infiltrating immune	A	A*02:01	17.900036558337995
+tumour-infiltrating immune	A	A*03:01	10.248723772240519
+tumour-infiltrating immune	B	B*35:01	19.813336802750683
+tumour-infiltrating immune	B	B*44:02	26.11228303196006
+tumour-infiltrating immune	C	C*04:01	17.840073220240686
+tumour-infiltrating immune	C	C*05:01	18.473976366536174
+tumour cells	A	A*02:01	0.1406972175001574
+tumour cells	A	A*03:01	0.10460571684647547
+tumour cells	B	B*35:01	0.10002671207256056
+tumour cells	B	B*44:02	2.573606389046291
+tumour cells	C	C*04:01	0.11468276851089092
+tumour cells	C	C*05:01	1.7246670309402383

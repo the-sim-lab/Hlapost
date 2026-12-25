@@ -1,0 +1,7 @@
+dataset,donor,condition,locus,tool
+MAGE,D067,full,A,optitype
+MAGE,D067,full,B,optitype
+MAGE,D067,full,C,optitype
+MAGE,D171,full,A,optitype
+MAGE,D171,full,B,optitype
+MAGE,D171,full,C,optitype

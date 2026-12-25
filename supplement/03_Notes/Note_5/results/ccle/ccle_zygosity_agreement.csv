@@ -1,0 +1,4 @@
+dna_state,expected_call,n_loci,called_heterozygous,called_homozygous,agree,agree_frac
+DNA: one allele lost (minor CN = 0),homozygous,99,6,93,93,0.939
+DNA: imbalanced heterozygous,heterozygous,90,89,1,89,0.989
+DNA: balanced heterozygous,heterozygous,90,89,1,89,0.989

@@ -1,0 +1,26 @@
+{
+  "0.02": {
+    "total": 60,
+    "exact_and_beta": 0,
+    "exact_and_interval_covers": 0,
+    "given_interval_covers": 19
+  },
+  "0.05": {
+    "total": 60,
+    "exact_and_beta": 26,
+    "exact_and_interval_covers": 24,
+    "given_interval_covers": 37
+  },
+  "0.1": {
+    "total": 60,
+    "exact_and_beta": 60,
+    "exact_and_interval_covers": 43,
+    "given_interval_covers": 43
+  },
+  "0.5": {
+    "total": 60,
+    "exact_and_beta": 60,
+    "exact_and_interval_covers": 53,
+    "given_interval_covers": 53
+  }
+}

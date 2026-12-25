@@ -1,0 +1,284 @@
+Version identifiers and invocations in the expanded bulk comparison.
+The following are archival command listings. Variables refer to the kit environment and input paths. HLA-HD had no scored runs.
+
+Primary callers (archived arguments, local paths omitted):
+OptiType 1.5.0 (bulk): optitype run -i R1.fq R2.fq --rna --solver glpk --threads 2 -o OUTPUT
+OptiType (single-cell): optitype run -i cDNA.fq --rna --solver glpk --threads 2 -o OUTPUT
+arcasHLA (bulk): arcasHLA genotype R1 R2 -g A,B,C -o OUTPUT -t 2
+arcasHLA (single-cell): arcasHLA genotype cDNA --single -g A,B,C -o OUTPUT -t 2
+The exact arcasHLA software revision is not identified in the frozen driver.
+
+bwa.kit 0.7.15
+#!/usr/bin/env bash
+# bwa.kit 0.7.15, documented usage (bwa.kit/README.md):  run-bwamem -o out -H hs38DH.fa read1.fq read2.fq | sh
+# (-H = HLA typing: bwa-postalt.js writes reads hitting the HLA-* contigs of hs38DH per gene, run-HLA/typeHLA.sh
+#  assembles them with fermi2, maps IMGT CDS onto the contigs and types; output out.hla.top / out.hla.all).
+# Only -t (threads) is added. Single-end: run-bwamem is given one file (it then cats it into bwa mem -p,
+# whose smart pairing treats unpaired names as single-end reads).
+# Usage: run.sh <r1.fq.gz> <r2.fq.gz|-> <workdir> <threads>
+set -uo pipefail
+r1=$1 r2=$2 wd=$3 t=$4
+cd "$wd" || exit 1
+: "${BWAKIT:?source tool.env}"
+# fermi2 aborts (assertion in fm6_unitig) on near-empty class-II read sets; do not leave 67 MB core files per crash
+ulimit -c 0
+reads=("$r1"); [ "$r2" != "-" ] && [ -n "$r2" ] && reads+=("$r2")
+"$BWAKIT/run-bwamem" -o out -t "$t" -H "$BWAKIT_IDX" "${reads[@]}" > cmd.sh || exit $?
+cat cmd.sh
+sh cmd.sh
+rc=$?
+# the generated script ends with 'rm', so its exit code says nothing about bwa; check the mapping finished
+grep -q '\[main\] Real time' out.log.bwamem || { echo "bwa mem did not finish"; tail -5 out.log.bwamem; exit 1; }
+[ -f out.hla.top ] || { echo "no out.hla.top"; exit 1; }
+cat out.hla.top
+# out.hla.all (all genotypes consistent with the contigs; informational) reaches 0.5 GB when typing fails: compress it
+[ -f out.hla.all ] && gzip -f out.hla.all
+exit $rc
+
+
+HISAT-genotype af9e322721052edc46ac1a5f4a8869dc6086ac75
+#!/usr/bin/env bash
+# bash run.sh <r1> <r2|-> <workdir> <threads>
+# HISAT-genotype 1.3.x documented HLA typing command (devel/pre-int_test.sh / website):
+#   hisatgenotype --base hla --locus-list A,B,C -1 R1 -2 R2      (paired)
+#   hisatgenotype --base hla --locus-list A,B,C -U R              (single-end)
+# Default parameters: reads are first re-extracted with the genotype_genome graph index (default behaviour), then
+# typed on the hla graph; no --assembly. -p = threads for extraction, --pp = threads of the typing alignment
+# (both only set CPU use; they do not change the algorithm). Report -> hisatgenotype_out/assembly_graph-hla.*.report
+set -euo pipefail
+r1=$1 r2=${2:--} wd=$3 t=${4:-2}
+: "${HG_DIR:?source tools/hisatgenotype/tool.env}" "${HG_IDX:?}" "${HG_LOCI:?}"
+cd "$wd"
+export PATH="$HG_DIR:$HG_DIR/hisat2:$PATH"
+export PYTHONPATH="$HG_DIR/hisatgenotype_modules${PYTHONPATH:+:$PYTHONPATH}"
+# hisatgenotype prefixes -1/-2/-U with --in-dir (default "."), which turns absolute paths into "./<abs path>";
+# link the inputs into the workdir and pass relative names so the default --in-dir works.
+if [ "$r2" = "-" ] || [ -z "$r2" ]; then
+  ln -sfn "$r1" reads.fq.gz
+  inputs=(-U reads.fq.gz)
+else
+  ln -sfn "$r1" reads.1.fq.gz
+  ln -sfn "$r2" reads.2.fq.gz
+  inputs=(-1 reads.1.fq.gz -2 reads.2.fq.gz)
+fi
+rc=0
+hisatgenotype --base hla --locus-list "$HG_LOCI" -z "$HG_IDX" -p "$t" --pp "$t" "${inputs[@]}" || rc=$?
+# hisatgenotype catches per-sample exceptions into <date>_hisat-genotype.log (cwd) and still exits 0
+for f in ./*_hisat-genotype.log; do [ -s "$f" ] && { echo "== $f"; cat "$f"; } >&2; done
+if [ "$rc" -eq 0 ] && ! ls hisatgenotype_out/*.report >/dev/null 2>&1; then
+  echo "ERROR: hisatgenotype produced no .report" >&2; rc=1
+fi
+exit "$rc"
+
+
+HLAforest 75edb464d27d265f45f380b401111e2f32c60d56
+#!/usr/bin/env bash
+# HLAforest (Kim & Pourmand 2013) - the documented RNA-seq pipeline scripts/CallHaplotypesPE.sh, run step by step with
+# the variables of scripts/config.sh set for this install (README 1.1: users must edit HLAFOREST_HOME / CONFIG_PATH):
+#   bowtie -p T --al tmp_hla_hits <idx> -1 r1 -2 r2            (recruit read pairs aligning to the HLA reference)
+#   bowtie -p T --sam --all <idx> -1 tmp_hla_hits_1 -2 tmp_hla_hits_2 > hla_aligned_pairs.sam
+#   build-forest.pl -reads hla_aligned_pairs.sam -o hla_aligned_pairs -b 50000
+#   prune2.pl -threshold 0.05 -t 2..5 (iterative tier pruning) ; call-haplotypes.pl -threshold .3 > haplotypes.txt
+# (call-haplotypes.pl carries a 1-line crash fix, patches/call-haplotypes_undef_minor.patch, applied by install.sh)
+# Paired-end only: the authors document/ship only a paired-end pipeline (CallHaplotypesPE*.sh); single-end input exits 3.
+# Usage: bash run.sh <r1.fq.gz> <r2.fq.gz|-> <workdir> <threads>
+set -euo pipefail
+r1=$1 r2=$2 wd=$3 t=${4:-1}
+: "${HLAFOREST_HOME:?}"
+if [ "$r2" = "-" ] || [ -z "$r2" ]; then
+  echo "HLAforest supports paired-end reads only (CallHaplotypesPE.sh); no single-end pipeline is provided" >&2
+  exit 3
+fi
+# --- scripts/config.sh (values unchanged except paths / thread count) ---
+SCRIPT_PATH=$HLAFOREST_HOME/scripts
+BOWTIE_INDEXES=$HLAFOREST_REF/       # bundled reference/ (bowtie index hla_nuc_nospace_filtered.*)
+BOWTIE_INDEX=hla_nuc_nospace_filtered
+NUM_THREADS=$t
+TREES_IN_FOREST=50000
+PERL5LIB=${PERL5LIB:+$PERL5LIB:}$SCRIPT_PATH
+export PERL5LIB BOWTIE_INDEXES BOWTIE_INDEX NUM_THREADS SCRIPT_PATH TREES_IN_FOREST
+# --- scripts/CallHaplotypesPE.sh ---
+OUT_DIR=$wd
+TMP_DIR=$OUT_DIR/tmp
+mkdir -p "$TMP_DIR"
+# build-forest-from-fastq.sh (MAX_TREES_FLAG is not exported by config.sh, so no -n limit is applied there either)
+FILTERED_PREFIX=$TMP_DIR/tmp_hla_hits
+ALIGNED_PAIRS=$TMP_DIR/hla_aligned_pairs.sam
+FOREST_PAIRS=$TMP_DIR/hla_aligned_pairs
+bowtie -p "$NUM_THREADS" --al "$FILTERED_PREFIX" "$BOWTIE_INDEX" -1 "$r1" -2 "$r2" > /dev/null
+bowtie -p "$NUM_THREADS" --sam --all "$BOWTIE_INDEX" -1 "${FILTERED_PREFIX}_1" -2 "${FILTERED_PREFIX}_2" > "$ALIGNED_PAIRS"
+perl "$SCRIPT_PATH/build-forest.pl" -reads "$ALIGNED_PAIRS" -o "$FOREST_PAIRS" -b "$TREES_IN_FOREST"
+rm -f "$ALIGNED_PAIRS" "${FILTERED_PREFIX}_1" "${FILTERED_PREFIX}_2"
+# prune2.pl always ends with exit(1) (see source), so its exit status is not an error signal.
+perl "$SCRIPT_PATH/prune2.pl" -threshold 0.05 -f "$(echo "$TMP_DIR"/*.forest | tr " " ",")" -t 2 > "$TMP_DIR/t2.txt" || true
+perl "$SCRIPT_PATH/prune2.pl" -threshold 0.05 -f "$(echo "$TMP_DIR"/*.forestpruned | tr " " ",")" -t 3 > "$TMP_DIR/t3.txt" || true
+perl "$SCRIPT_PATH/prune2.pl" -threshold 0.05 -f "$(echo "$TMP_DIR"/*.forestprunedpruned | tr " " ",")" -t 4 > "$TMP_DIR/t4.txt" || true
+perl "$SCRIPT_PATH/prune2.pl" -threshold 0.05 -f "$(echo "$TMP_DIR"/*.forestprunedprunedpruned | tr " " ",")" -t 5 > "$TMP_DIR/t5.txt" || true
+# CallHaplotypesPE.sh passes "-threshold .3"; current Getopt::Long rejects ".3" (and silently keeps the 0.15 default), so
+# the same value is written as 0.3. call-haplotypes.pl also always ends with exit(1).
+perl "$SCRIPT_PATH/call-haplotypes.pl" -threshold 0.3 -2 "$TMP_DIR/t2.txt" -3 "$TMP_DIR/t3.txt" -4 "$TMP_DIR/t4.txt" -5 "$TMP_DIR/t5.txt" > "$OUT_DIR/haplotypes.txt" || true
+# forests are large Perl Storable dumps; drop them once haplotypes are called
+rm -f "$TMP_DIR"/*.forest*
+test -s "$OUT_DIR/haplotypes.txt"
+
+
+HLAminer 1.4, 64b80df767bcb1628dffce20dbdb0e7cf9406669
+#!/usr/bin/env bash
+# HLAminer v1.4 HPRA (read alignment) for RNA-seq, class I, exactly as in the authors' scripts
+#   paired-end : bin/HPRArnaseq_classI.sh     (bwa aln -e 0 -o 0 ; bwa sampe -o 1000 ; HLAminer.pl -a aln.sam -h HLA_ABC_CDS.fasta -s 500)
+#   single-end : bin/HPRArnaseq_classI_SE.sh  (bwa aln -e 0 -o 0 ; bwa samse          ; HLAminer.pl -a aln.sam -e 1 -h HLA_ABC_CDS.fasta -s 500)
+# Only deviations: absolute paths, bwa aln -t <threads>, and -p pointing at the bundled hla_nom_p.txt (which is the
+# script's built-in default location ../database/hla_nom_p.txt in the authors' directory layout).
+# Usage: bash run.sh <r1.fq.gz> <r2.fq.gz|-> <workdir> <threads>
+set -euo pipefail
+r1=$1 r2=$2 wd=$3 t=${4:-1}
+: "${HLAMINER_BIN:?}" "${HLAMINER_DB:?}" "${HLAMINER_P:?}"
+cd "$wd"
+echo "Running bwa $(bwa 2>&1 | grep Version)"
+if [ "$r2" = "-" ] || [ -z "$r2" ]; then
+  bwa aln -t "$t" -e 0 -o 0 "$HLAMINER_DB" "$r1" > aln_test.1.sai
+  bwa samse "$HLAMINER_DB" aln_test.1.sai "$r1" > aln.sam
+  echo "Predicting HLA..."
+  perl "$HLAMINER_BIN/HLAminer.pl" -a aln.sam -e 1 -h "$HLAMINER_DB" -p "$HLAMINER_P" -s 500
+else
+  bwa aln -t "$t" -e 0 -o 0 "$HLAMINER_DB" "$r1" > aln_test.1.sai
+  bwa aln -t "$t" -e 0 -o 0 "$HLAMINER_DB" "$r2" > aln_test.2.sai
+  bwa sampe -o 1000 "$HLAMINER_DB" aln_test.1.sai aln_test.2.sai "$r1" "$r2" > aln.sam
+  echo "Predicting HLA..."
+  perl "$HLAMINER_BIN/HLAminer.pl" -a aln.sam -h "$HLAMINER_DB" -p "$HLAMINER_P" -s 500
+fi
+rm -f aln_test.1.sai aln_test.2.sai
+test -s HLAminer_HPRA.csv
+
+
+HLApers f3a16caa7f6272336ba1cef806918baf3abe5e88
+#!/usr/bin/env bash
+# bash run.sh <r1.fq.gz> <r2.fq.gz|-> <workdir> <threads>
+# HLApers documented genotyping command (STAR-Salmon pipeline, default parameters):
+#   hlapers genotype -i <STAR index> -t transcripts_MHC_HLAsupp.fa -1 R1 -2 R2 -p N -o <prefix>
+# Output: <workdir>/hlapers_genotypes.tsv (locus, allele)
+set -uo pipefail
+r1=$1 r2=$2 wd=$3 t=$4
+cd "$wd" || exit 1
+if [ "$r2" = "-" ] || [ -z "$r2" ]; then
+  echo "HLApers 'genotype' (STAR-Salmon) is paired-end only: it always passes -1/-2 to salmon. Single-end input unsupported." >&2
+  exit 2
+fi
+echo "STAR $(STAR --version) | $(salmon --version 2>&1) | $(R --version | head -1)"
+"$HLAPERS" genotype -i "$HLAPERS_INDEX" -t "$HLAPERS_TX" -1 "$r1" -2 "$r2" -p "$t" -o "$wd/hlapers"
+rc=$?
+# the HLApers script itself has no error handling (always exits 0); flag a run that produced no genotype table
+if [ "$rc" -eq 0 ] && [ ! -s "$wd/hlapers_genotypes.tsv" ]; then
+  echo "hlapers_genotypes.tsv missing or empty" >&2; rc=1
+fi
+exit $rc
+
+
+HLAProfiler 1.0.5
+#!/usr/bin/env bash
+# bash run.sh <r1.fq.gz> <r2.fq.gz|-> <workdir> <threads>
+# HLAProfiler predict exactly as in the README example, with the defaults (-allele_refinement all, -minimum_reads 100,
+# k-mer profile simulation defaults) and the authors' prebuilt database. HLAProfiler is paired-end only.
+set -uo pipefail
+r1=$1 r2=$2 wd=$3 t=$4
+: "${HLAP_DB_DIR:?source tool.env}"
+cd "$wd" || exit 2
+if [ "$r2" = "-" ] || [ -z "$r2" ]; then
+  echo "HLAProfiler supports paired-end RNA-seq only (predict requires -fastq1 and -fastq2); single-end input not run." >&2
+  exit 3
+fi
+rm -rf in out && mkdir in out
+# HLAProfiler names the sample by stripping _1.f(ast)q(.gz) from fastq1
+ln -s "$(readlink -f "$r1")" in/sample_1.fastq.gz
+ln -s "$(readlink -f "$r2")" in/sample_2.fastq.gz
+DB=$HLAP_DB_DIR/$HLAP_DB_NAME
+perl "$HLAP_PL" predict \
+  -fastq1 in/sample_1.fastq.gz -fastq2 in/sample_2.fastq.gz \
+  -database_name "$HLAP_DB_NAME" -database_dir "$HLAP_DB_DIR" \
+  -reference "$DB/data/reference/hla.ref.merged.fa" \
+  -threads "$t" -output_dir out -allele_refinement all \
+  -kraken_path "$HLAP_KRAKEN" -l sample.HLAProfiler.log
+rc=$?
+cat sample.HLAProfiler.log 2>/dev/null | tail -50
+[ -s out/sample/sample.HLATypes.txt ] || { echo "no HLATypes output" >&2; [ $rc = 0 ] && rc=1; }
+exit $rc
+
+
+HLAVBSeq.r1.jar, MD5 fcddde91f3934fb7c5ee5df5c4c8c500, v2 reference
+#!/usr/bin/env bash
+# HLA-VBSeq, "v2 HLA database" workflow from http://nagasakilab.csml.org/hla/ (FASTQ input; reads are already
+# restricted to the HLA region, which replaces the authors' BAM read-extraction step):
+#   bwa mem -t T -P -L 10000 -a hla_all_v2.fasta R1 [R2] > part.sam
+#   java -jar HLAVBSeq.jar hla_all_v2.fasta part.sam result.txt --alpha_zero 0.01 [--is_paired]
+#   parse_result.pl Allelelist_v2.txt result.txt > prediction.txt            (per-allele depth table, informational)
+#   call_hla_digits.py -v result.txt -a Allelelist_v2.txt -r <mean read length> -d 4 [--ispaired] > report.d4.txt
+# Usage: run.sh <r1.fq.gz> <r2.fq.gz|-> <workdir> <threads>
+set -euo pipefail
+r1=$1 r2=$2 wd=$3 t=$4
+cd "$wd"
+: "${HLAVBSEQ_REF:?source tool.env}"
+pe=0; [ "$r2" != "-" ] && [ -n "$r2" ] && pe=1
+reads=("$r1"); [ $pe = 1 ] && reads+=("$r2")
+# -r of call_hla_digits.py = "mean single read length"; measured on R1 (the authors' example uses 90 for their data)
+rlen=$(gzip -dc "$r1" | awk 'NR%4==2{n++; s+=length($0)} END{if(n) printf "%.1f", s/n; else print 0}')
+echo "paired=$pe mean_read_length=$rlen"
+bwa mem -t "$t" -P -L 10000 -a "$HLAVBSEQ_FASTA" "${reads[@]}" > part.sam 2> bwa.log
+if [ $pe = 1 ]; then
+  java -jar "$HLAVBSEQ_JAR" "$HLAVBSEQ_FASTA" part.sam result.txt --alpha_zero 0.01 --is_paired
+else
+  java -jar "$HLAVBSEQ_JAR" "$HLAVBSEQ_FASTA" part.sam result.txt --alpha_zero 0.01
+fi
+perl "$HLAVBSEQ_REF/parse_result.pl" "$HLAVBSEQ_ALLELES" result.txt > prediction.txt
+popt=(); [ $pe = 1 ] && popt=(--ispaired)
+python "$HLAVBSEQ_REF/call_hla_digits.py" -v result.txt -a "$HLAVBSEQ_ALLELES" -r "$rlen" -d 4 "${popt[@]}" > report.d4.txt
+cat report.d4.txt
+
+
+RNA2HLA v1.2 lineage, 59768882015696aa7ed26bca59de5a0050a70954
+#!/usr/bin/env bash
+# bash run.sh <r1.fq.gz> <r2.fq.gz|-> <workdir> <threads>
+# RNA2HLA types every FASTQ found in a folder (-f); paired-end mates are recognised by the _1/_2 suffix, any other
+# FASTQ is treated as single-end. We therefore symlink the input(s) into <workdir>/in with those names and run the
+# documented command with defaults (-c 0.05, -g 5, no trimming); only -p (bowtie threads) is set to <threads>.
+set -uo pipefail
+r1=$1 r2=$2 wd=$3 t=$4
+: "${RNA2HLA_DIR:?source tool.env}"
+cd "$wd" || exit 2
+rm -rf in && mkdir in
+if [ "$r2" = "-" ] || [ -z "$r2" ]; then
+  ln -s "$(readlink -f "$r1")" in/sample.fastq.gz
+else
+  ln -s "$(readlink -f "$r1")" in/sample_1.fastq.gz
+  ln -s "$(readlink -f "$r2")" in/sample_2.fastq.gz
+fi
+python "$RNA2HLA_DIR/RNA2HLA.py" -f in -p "$t"
+
+
+seq2HLA 2.3
+#!/usr/bin/env bash
+# bash run.sh <r1> <r2|-> <workdir> <threads>
+# seq2HLA 2.3 with default parameters (bowtie -a -v round(readlen/50); no trimming). Paired-end only.
+set -euo pipefail
+r1=$1 r2=${2:--} wd=$3 t=${4:-2}
+if [ "$r2" = "-" ] || [ -z "$r2" ]; then
+  echo "ERROR: seq2HLA supports paired-end input only (-1 and -2 are both required); got single-end input $r1" >&2
+  exit 2
+fi
+: "${S2H_ENV:?S2H_ENV not set (source tools/seq2hla/tool.env)}"
+cd "$wd"
+export PATH="$S2H_ENV/bin:$PATH"     # python2.7, bowtie, R of the tool env must come first
+# -r: output prefix; the directory must already exist (it is the workdir)
+exec seq2HLA -1 "$r1" -2 "$r2" -r "$wd/sample" -p "$t"
+
+
+T1K v1.0.10-r263, 9f09f4dccee4e7501b98a4e822943c0fb26a4e25
+#!/usr/bin/env bash
+# bash run.sh <r1> <r2|-> <workdir> <threads>
+# T1K documented RNA-seq HLA mode: run-t1k --preset hla -f hlaidx_rna_seq.fa, all other parameters default.
+# Main output: <workdir>/t1k_genotype.tsv
+set -uo pipefail
+r1=$1 r2=$2 wd=$3 t=$4
+: "${T1K_BIN:?source tool.env}" "${T1K_REF:?source tool.env}"
+cd "$wd" || exit 1
+if [ "$r2" = "-" ] || [ -z "$r2" ]; then in=(-u "$r1"); else in=(-1 "$r1" -2 "$r2"); fi
+perl "$T1K_BIN/run-t1k" "${in[@]}" --preset hla -f "$T1K_REF" -t "$t" -o t1k --od "$wd"

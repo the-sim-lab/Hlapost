@@ -1,0 +1,7 @@
+protocol	input	HLApost	OptiType	arcasHLA
+Bulk	Full depth	463/463	463/463	463/463
+Bulk	100 read pairs	926/926	926/926	926/926
+10x 3′	All cells	335/335	335/335	335/335
+10x 3′	10 cells	670/670	650/670	670/670
+10x 5′	All cells	19/19	19/19	19/19
+10x 5′	10 cells	36/36	36/36	36/36
