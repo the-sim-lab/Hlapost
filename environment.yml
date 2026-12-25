@@ -1,0 +1,11 @@
+name: hlapost
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pip
+  - bwa=0.7.17
+  - pip:
+      - -r requirements.txt

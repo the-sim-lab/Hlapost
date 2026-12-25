@@ -1,0 +1,100 @@
+{
+ "n_pairs": 64,
+ "n_assigned": 8,
+ "A": {
+  "call": [
+   "A*01:01",
+   "A*03:01"
+  ],
+  "call_allele": [
+   "A*01:01",
+   "A*03:01"
+  ],
+  "posterior": 0.3037513765141799,
+  "heterozygous": true,
+  "beta": {
+   "allele_a": "A*01:01",
+   "allele_b": "A*03:01",
+   "beta_mean": 0.6007996144652654,
+   "beta_median": 0.6159586466165413,
+   "ci95": [
+    0.18454260651629076,
+    0.9401441102756892
+   ],
+   "ci50": [
+    0.4538659147869675,
+    0.7605952380952381
+   ],
+   "p_beta_below_0p2_or_above_0p8": 0.2209229003785919,
+   "informative_reads": 3,
+   "reads_prefer_a": 2,
+   "reads_prefer_b": 1,
+   "naive_beta": 0.6666666666666666,
+   "n_reads": 4
+  }
+ },
+ "B": {
+  "call": [
+   "B*14:02",
+   "B*27:05"
+  ],
+  "call_allele": [
+   "B*14:02",
+   "B*27:05"
+  ],
+  "posterior": 0.14080219728772697,
+  "heterozygous": true,
+  "beta": {
+   "allele_a": "B*14:02",
+   "allele_b": "B*27:05",
+   "beta_mean": 0.3938171107225761,
+   "beta_median": 0.3790538847117795,
+   "ci95": [
+    0.05237468671679199,
+    0.8129636591478697
+   ],
+   "ci50": [
+    0.23192355889724314,
+    0.5411466165413534
+   ],
+   "p_beta_below_0p2_or_above_0p8": 0.23224233955683907,
+   "informative_reads": 3,
+   "reads_prefer_a": 1,
+   "reads_prefer_b": 2,
+   "naive_beta": 0.3333333333333333,
+   "n_reads": 3
+  }
+ },
+ "C": {
+  "call": [
+   "C*02:02",
+   "C*04:01"
+  ],
+  "call_allele": [
+   "C*02:02",
+   "C*04:01"
+  ],
+  "posterior": 0.11399593640647024,
+  "heterozygous": true,
+  "beta": {
+   "allele_a": "C*02:02",
+   "allele_b": "C*04:01",
+   "beta_mean": 0.6653180412767081,
+   "beta_median": 0.7057330827067669,
+   "ci95": [
+    0.15711152882205515,
+    0.9850313283208021
+   ],
+   "ci50": [
+    0.4987531328320802,
+    0.8653320802005012
+   ],
+   "p_beta_below_0p2_or_above_0p8": 0.39999999999999997,
+   "informative_reads": 1,
+   "reads_prefer_a": 1,
+   "reads_prefer_b": 0,
+   "naive_beta": 1.0,
+   "n_reads": 1
+  }
+ }
+}

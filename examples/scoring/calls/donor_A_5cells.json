@@ -1,0 +1,38 @@
+{
+ "n_pairs": 38,
+ "n_assigned": 2,
+ "A": {
+  "call": [
+   "A*01:01",
+   "A*03:01"
+  ],
+  "call_allele": [
+   "A*01:01",
+   "A*03:01"
+  ],
+  "posterior": 0.2903581049437372,
+  "heterozygous": true,
+  "beta": {
+   "allele_a": "A*01:01",
+   "allele_b": "A*03:01",
+   "beta_mean": 0.49883184487691445,
+   "beta_median": 0.4987531328320802,
+   "ci95": [
+    0.08479323308270678,
+    0.9127130325814536
+   ],
+   "ci50": [
+    0.3216979949874687,
+    0.6758082706766917
+   ],
+   "p_beta_below_0p2_or_above_0p8": 0.22220479340106863,
+   "informative_reads": 2,
+   "reads_prefer_a": 1,
+   "reads_prefer_b": 1,
+   "naive_beta": 0.5,
+   "n_reads": 2
+  }
+ },
+ "B": null,
+ "C": null
+}

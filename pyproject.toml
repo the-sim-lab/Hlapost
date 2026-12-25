@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "HLApost"
+version = "0.1.0"
+description = "HLA class I genotyping and allelic RNA fraction estimation from RNA-seq"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy==1.26.4"]
+
+[project.optional-dependencies]
+paper = ["pandas==2.0.3", "scipy==1.10.1", "matplotlib==3.7.2"]
+
+[project.scripts]
+hlapost = "hlapost_workflows.entrypoints:genotype"
+hlapost-beta = "hlapost_workflows.entrypoints:expression"
+hlapost-reads = "hlapost_workflows.run_reads:cli"
+hlapost-sample = "hlapost_workflows.run_sample:main"
+hlapost-coverage = "hlapost_workflows.exon_coverage:main"
+hlapost-benchmark = "hlapost_workflows.benchmark:main"
+hlapost-plot = "hlapost_workflows.plot_results:main"
+hlapost-cells = "hlapost_workflows.subsample_cells:main"
+
+[tool.setuptools]
+py-modules = ["hlapost","hlapost_core","hlapost_beta","hlapost_beta_genotyping","hlapost_beta_evidence"]
+packages = ["hlapost_workflows", "hlapost_workflows.references"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+"hlapost_workflows.references" = "references"
+
+[tool.setuptools.package-data]
+"hlapost_workflows.references" = ["*.tsv","*.zip","*.txt","README.md"]
+"hlapost_workflows" = ["panel/*"]
